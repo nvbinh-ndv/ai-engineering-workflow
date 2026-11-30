@@ -46,7 +46,7 @@ my-application/
     └── docs/                     # Adoption guide, examples, scenarios, reference docs
 ```
 
-You do **not** need to copy templates individually or create a project profile yourself. On first use, the main agent creates `.ai-workflow/project-profile.md` from `.ai-workflow/framework/templates/project-profile.md` after inspecting the application. The templates in `framework/templates/` stay unchanged; they are not files to fill in per task.
+You do **not** need to copy templates individually or create a project profile yourself. On first use, the main agent creates `.ai-workflow/project-profile.md` from `.ai-workflow/framework/templates/project-profile.md` after inspecting the application. The templates in `framework/templates/` stay unchanged; they are not files to fill in per task. During later implementation, agents check whether durable project changes make the profile stale, and update only the affected entries when authorized—**not after every prompt**. See [Project Profile Maintenance](framework/core/project-profile-maintenance.md).
 
 ### 2. Copy **all three** skills into your provider's skills directory
 
