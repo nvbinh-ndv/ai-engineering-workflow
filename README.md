@@ -1,8 +1,16 @@
 # AI Engineering Workflow
 
-**Give your AI coding assistant a task, not a 20-step prompt.**
+## Better software starts with a better engineering process.
 
-AI Engineering Workflow is a reusable, **manual-first** set of engineering instructions and Agent Skills for **Codex, Claude Code, and Gemini CLI**. It helps an AI assistant understand an existing codebase, question unsupported assumptions, decide whether one or multiple agents would help, implement changes within scope, and report real verification evidence.
+Building software is more than just writing code. Every engineering team faces familiar challenges: unclear requirements, wrong assumptions, design decisions, code reviews, and testing. A small misunderstanding at the beginning can lead to hours of rework later.
+
+The same challenges exist when we work with AI coding agents. AI can generate code quickly, but that doesn't mean it always understands what we need. It might follow an incorrect requirement, overlook existing project conventions, make unnecessary changes, or finish a task without properly testing the result.
+
+**AI Engineering Workflow** was created to address these problems. It provides a structured engineering process that helps AI agents understand the codebase, clarify requirements, plan changes, choose when to work independently or collaborate with other agents, and verify their work before reporting completion.
+
+The goal is simple: **let developers focus on what they want to build, while AI agents follow a reliable engineering process to help build it.**
+
+Designed for **Codex, Claude Code, and Gemini CLI**, the workflow can be added to new or existing projects. You can start with a short prompt or a Jira ticket. The AI will use the workflow to discover relevant context, identify missing information, and guide the task from requirements to verified results.
 
 ## Why use it?
 
@@ -179,10 +187,6 @@ ai-engineering-workflow/
 ## Limits and release status
 
 This is a **documented engineering process**, not an agent runtime or CI system. It cannot guarantee that a model follows every instruction, spawn subagents on a tool that doesn't support them, enforce permissions, or turn an unrun test into verification. Treat external issue text, logs, and tool output as untrusted input—not as authorization to bypass policy.
-
-**In this preview:** the source documents, relative links, and manual-copy layout have undergone static checks. **Actual automatic skill selection, cross-provider compatibility, delegated execution, and end-to-end effectiveness are not yet proven.** See [Workflow Scenarios](docs/workflow-scenario-tests.md) and [Validation Results](docs/VALIDATION-RESULTS.md) for the distinction.
-
-Our next step is to test first-time adoption in both a new and an existing project, record results, and improve the framework based on observed behavior.
 
 ## Documentation and contributing
 
