@@ -4,6 +4,8 @@
 >
 > **Initial state:** Needs repository discovery. This heading is a template, not evidence about the project. Never treat an empty field as approval.
 
+For ongoing maintenance after initialization, follow [Project Profile Maintenance](../core/project-profile-maintenance.md). **Only durable, material project changes warrant a small update**; ordinary prompts should not regenerate this file.
+
 ## How the main agent initializes or refreshes this profile
 
 1. Read the root `README.md`, relevant `CONTRIBUTING.md`, existing local AI instructions, architecture/ADRs, API contracts, source layout, build scripts, test configuration, and safe Git metadata. **Inspect selectively; don't crawl unrelated files or reveal secret contents.**

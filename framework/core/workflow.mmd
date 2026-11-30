@@ -18,7 +18,7 @@ flowchart TD
     J --> K
     K -->|No| X
     K -->|Yes| L["INTEGRATE<br/>Combine findings/changes; check scope"]
-    L --> M["5. VERIFY<br/>Acceptance criteria · evidence · risks"]
+    L --> M["5. VERIFY<br/>Acceptance criteria · evidence · risks<br/>Durable profile freshness, if relevant"]
     M --> N{"Required quality<br/>gate satisfied?"}
     N -->|No| O["Diagnose failure<br/>Code · test · environment · other"]
     O --> CI{"Required check blocked locally<br/>but possible only in CI?"}
