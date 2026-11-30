@@ -60,6 +60,8 @@ Do not use for investigation-only defects, independent review of existing change
 - If a check fails, classify **code, test, environment, requirement, external dependency, or coordination**; correct only with a specific hypothesis. Replan or seek approval if the correction changes scope. Do not retry blindly.
 - Record each significant check as **Passed / Failed / Blocked / Not run / Not applicable**. A blocked required check means the integrated result is not fully verified. Partial compilation or a subagent's success message is not proof of G4 completion.
 
+- Before finishing an authorized implementation, follow `.ai-workflow/framework/core/project-profile-maintenance.md`: check whether the integrated change altered durable repository facts. Update only affected project-profile entries when documentation edits are in scope; otherwise report the required update. Leave the profile unchanged for ordinary features that do not change its facts.
+
 ## 6. Report and hand off (Deliver / G5–G6)
 
 Report concisely according to `.ai-workflow/framework/core/communication-standard.md`:
