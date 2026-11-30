@@ -37,6 +37,7 @@ Do not use for investigation-only defects, independent review of existing change
 - Identify affected modules, shared contracts (API/events/data), migrations, security/privacy implications, and failure/rollback concerns where relevant.
 - Agree on acceptance criteria, contract shape, ownership, and minimum verification before independent work begins. Document a short plan for nontrivial changes; skip elaborate planning for a trivial edit.
 - Obtain approval for material design or scope changes **not already authorized**. An approved schema design does not authorize running a migration on persistent data.
+- For a meaningful feature, share a **short visible plan** before editing: expected behavior, chosen design and material trade-offs, affected areas, and verification strategy. Don't narrate every internal step. Apply request validation before selecting materially different persistence or API semantics.
 
 ## 3. Select execution strategy (Execute / delegation)
 
@@ -49,13 +50,15 @@ Do not use for investigation-only defects, independent review of existing change
 ## 4. Implement only the approved change (G3)
 
 - Work within approved files, behavior, and tools. Follow project style and architecture; avoid unrelated refactoring.
-- Use focused tests for expected behavior and meaningful edge cases, including negative paths when warranted by risk.
+- Use focused tests for expected behavior and meaningful edge cases, including negative paths when warranted by risk. For persistence and stored data, consider malformed records, failed writes, and reload behavior where relevant—not only successful saves.
 - Check scripts, test environments, service access, and Git state before executing anything with side effects. Do not assume that documentation grants permissions.
 - Escalate unapproved changes to public APIs, data meaning, security, costs, or external systems. Subagents must stop affected actions and report to the coordinator.
 
 ## 5. Integrate, verify, and recover (G4; main agent)
 
 - The main agent reviews returned changes and evidence, combines results safely, checks the final diff, and maps important acceptance criteria to actual checks.
+- **Self-review the integrated implementation** for failure paths, missing requirements, misleading test assertions, and unexpected side effects. Passing tests alone do not establish correctness.
+- **Choose independent review based on risk and value**, not a fixed agent count. Especially consider a separate read-only `code-review` pass for persistence/data integrity, public contracts, security, concurrency, or cross-component changes. Use subagents only where supported and safe; otherwise a distinct reviewer/session can review when warranted. Coordinate findings back into focused fixes, regression tests, and final verification; do not automatically activate all skills.
 - Run applicable focused tests, build/static checks, integration or contract tests, and production-like checks required by the project's risk policy **in approved environments**. Independent review is useful when warranted but does not grant release permission.
 - If a check fails, classify **code, test, environment, requirement, external dependency, or coordination**; correct only with a specific hypothesis. Replan or seek approval if the correction changes scope. Do not retry blindly.
 - Record each significant check as **Passed / Failed / Blocked / Not run / Not applicable**. A blocked required check means the integrated result is not fully verified. Partial compilation or a subagent's success message is not proof of G4 completion.
@@ -68,7 +71,7 @@ Report concisely according to `.ai-workflow/framework/core/communication-standar
 
 1. **Result:** Done / Partly done / Blocked, with the scope of that result.
 2. **Behavior and changes:** What works, key files/contract changes, and unresolved requirements.
-3. **Verification:** Checks actually run, results, environment, and important acceptance criteria not verified.
+3. **Verification:** Important behavior that the tests actually assert, checks run/results/environment, and material acceptance criteria or UI paths not verified. Prefer a concise summary over a full test-by-test table unless requested.
 4. **Limits:** Risks, failed/blocked/not-run required checks, and approvals still needed.
 5. **Delivery:** Local only / PR / CI / review / merge / release, only when confirmed.
 
