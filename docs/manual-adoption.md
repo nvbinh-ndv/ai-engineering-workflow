@@ -84,7 +84,7 @@ For Claude Code or Gemini CLI, change only the skill destination and entry file 
 
 Open a **fresh coding-agent session inside the application root**, then use this short prompt:
 
-> Initialize the AI Engineering Workflow for this repository. Inspect existing project documentation, source code, and build/test configuration. Create or refresh `.ai-workflow/project-profile.md` from the template using observed evidence. Do not modify application code or access external services. Report only material unknown policies that need my decision.
+> Initialize the AI Engineering Workflow for this repository. Inspect existing project documentation, source code, and build/test configuration. Check the selected coding provider's **current-session subagent capability** using safe, read-only inspection; report configured, available, and execution-verified separately. Do not spawn subagents or modify provider settings during this check without my separate approval. Create or refresh `.ai-workflow/project-profile.md` from verified repository facts. Do not modify application code or access external services. Report only material unknown policies that need my decision.
 
 The main agent should:
 
@@ -92,9 +92,27 @@ The main agent should:
 2. Inspect the root `README.md`, relevant `CONTRIBUTING.md`, architecture documents, API contracts, local module instructions, build/test configuration, and safe Git state **selectively**.
 3. Populate `.ai-workflow/project-profile.md` with verified or explicitly labeled unverified facts and actual source paths. The developer is **not asked to fill template fields**.
 4. Preserve existing project decisions and changes; do not access secrets, start services, run migrations, or make external requests without appropriate authorization.
-5. Ask only for missing material decisions that block the requested work; report nonblocking unknowns as such.
+5. Identify the **actual active provider** and follow [Runtime Capability Check](../framework/core/runtime-capability-check.md): inspect relevant accessible nonsecret config, the session's delegation tools, and restrictions. **Do not treat agent or skill files as proof of live delegation.** Report configuration, session availability, and an optional execution probe separately; don't automatically spawn or configure agents.
+6. Ask only for missing material decisions that block the requested work; report nonblocking unknowns as such.
 
 If the request is investigation-only or review-only, do not silently create or update files. The first-run command above explicitly authorizes the local profile document change, not application code changes.
+
+### Claude Code: optional named reviewer
+
+Claude Code supports ordinary subagents with its `Agent` tool; **experimental agent teams are a separate feature and not required**. After adopting the shared framework and `.claude/skills/`, the main agent can request an appropriate allowed subagent for independent review. If the team wants a reusable read-only reviewer, the provider includes an **optional** agent definition:
+
+```bash
+# Run from the AI Engineering Workflow repository.
+TARGET=../my-application
+mkdir -p "$TARGET/.claude/agents"
+if [ -e "$TARGET/.claude/agents/ai-workflow-reviewer.md" ]; then
+  echo "Existing Claude reviewer definition found; compare and merge manually."
+else
+  cp framework/providers/claude/agents/ai-workflow-reviewer.md "$TARGET/.claude/agents/"
+fi
+```
+
+This is an **opt-in** project file and must be reviewed before adoption; it does not enable the `Agent` tool or bypass permissions. Restart Claude Code if its initial agent directory was newly created, then check actual availability in the session. Never overwrite custom reviewer definitions or silently edit user-level `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
 
 ## Everyday usage: short prompts, ticket-first
 
