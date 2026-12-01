@@ -14,6 +14,22 @@ The `SKILL.md` source files use portable `name` and `description` metadata. **Di
 
 If an assistant cannot use subagents or native skills, the same engineering process can still run with one agent and ordinary prompts. Instruction files cannot bypass sandboxing, grant access, or enforce review approval.
 
+## Runtime subagent capability — Codex and Claude Code first
+
+Follow [Runtime Capability Check](../framework/core/runtime-capability-check.md) on **explicit workflow initialization** and refresh the relevant live checks before real delegation. Distinguish **documented/configured**, **available in this session**, and **successfully executed**. Inspect only the configuration needed for the question; never dump secrets, modify user settings automatically, or assume an agent definition starts an agent.
+
+| Provider | Check on initialization | Separate reviewer for implementation | Common trap |
+|---|---|---|---|
+| **Codex CLI** | Identify the actual CLI session/version; inspect current delegation tools and relevant accessible `~/.codex/config.toml`/overrides if necessary. Current Codex documentation describes `agents.enabled` and `features.multi_agent` as delegation controls (defaults may vary by version/environment). | Delegate a genuinely separate read-only review of the integrated diff; give the reviewer the repo `code-review` skill instructions and actual task criteria. Inspect agent threads (for example, `/agent` in supported CLI versions) to confirm a launch. | Installed `.agents/skills/code-review` or `.codex/agents/` files do **not** prove a review subagent launched. Never change global TOML automatically. |
+| **Claude Code** | Identify the actual Claude Code session/version; inspect whether the **`Agent` tool is available** and whether effective user/project/managed settings deny `Agent` or restrict agent types. Inspect relevant `.claude/agents/` definitions if present. | Use an allowed separate Claude subagent, provide the real review baseline and `.claude/skills/code-review/SKILL.md` path. An **optional** provider-specific reviewer template lives at `framework/providers/claude/agents/ai-workflow-reviewer.md`; install it as `.claude/agents/ai-workflow-reviewer.md` only when chosen. | **Subagents are not agent teams.** `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is for a separate experimental feature and is **not needed** for ordinary `Agent` subagents. A copied skill is not a launched reviewer. |
+| **Gemini CLI** | Check actual available delegation tools, supported configuration, and permissions in the running version; report unknowns rather than inferring Codex/Claude behavior. | Use a separate reviewer only when a verified safe delegation mechanism exists; otherwise report the gap. | Do not apply Codex or Claude config flags to Gemini. |
+
+**Claude review agent (optional, not a prerequisite):** The shared `code-review` **skill** lives in `.claude/skills/`; the optional `ai-workflow-reviewer` **agent definition** lives in `.claude/agents/`. Those are different features. The agent template restricts review intent and tools, but parent/managed permissions still apply. A suitable built-in subagent can perform a separate review when given the proper handoff and restrictions, so don't create a fixed agent team or extra files just to use Claude subagents.
+
+**Safe smoke test:** During initialization, report configuration/session evidence first. Ask for explicit approval before an optional read-only subagent probe (a narrow source-inspection question with no edits). Record **Execution probe: Passed / Failed / Blocked / Not run** based only on actual invocation results. Do not claim “verified by execution” from configuration or a skill-read log.
+
+**Official provider docs:** [Codex subagents](https://developers.openai.com/codex/multi-agent), [Codex configuration](https://developers.openai.com/codex/config-reference), [Claude Code subagents](https://code.claude.com/docs/en/sub-agents), [Claude Code settings precedence](https://code.claude.com/docs/en/settings), [Claude agent teams (distinct feature)](https://code.claude.com/docs/en/agent-teams).
+
 ## Verify instructions, skills, and delegation separately
 
 Three distinct capabilities must be checked in the actual session:
