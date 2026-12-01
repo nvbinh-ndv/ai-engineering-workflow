@@ -97,22 +97,13 @@ The main agent should:
 
 If the request is investigation-only or review-only, do not silently create or update files. The first-run command above explicitly authorizes the local profile document change, not application code changes.
 
-### Claude Code: optional named reviewer
+### Claude Code: dynamic subagents without agent files
 
-Claude Code supports ordinary subagents with its `Agent` tool; **experimental agent teams are a separate feature and not required**. After adopting the shared framework and `.claude/skills/`, the main agent can request an appropriate allowed subagent for independent review. If the team wants a reusable read-only reviewer, the provider includes an **optional** agent definition:
+Claude Code's `Agent` tool supports **dynamically selected subagents** for exploration, frontend/backend implementation, independent review, and testing. The main agent chooses how many are useful based on the task, supplies the relevant shared skill and handoff instructions, coordinates safe file ownership or worktree isolation, and integrates their results. **Do not install a fixed set of `.claude/agents/` role files** for this workflow; the shared `.claude/skills/` and `CLAUDE.md` are sufficient instructions when the native delegation tool and permissions are available.
 
-```bash
-# Run from the AI Engineering Workflow repository.
-TARGET=../my-application
-mkdir -p "$TARGET/.claude/agents"
-if [ -e "$TARGET/.claude/agents/ai-workflow-reviewer.md" ]; then
-  echo "Existing Claude reviewer definition found; compare and merge manually."
-else
-  cp framework/providers/claude/agents/ai-workflow-reviewer.md "$TARGET/.claude/agents/"
-fi
-```
+For example, a large full-stack feature may use two parallel bounded implementation agents after its API contract is settled, then a separate read-only reviewer after integration. For small tasks, one main agent is enough. Claude's experimental agent teams and its separately documented scripted dynamic workflows are optional advanced mechanisms; neither is required for our normal orchestration.
 
-This is an **opt-in** project file and must be reviewed before adoption; it does not enable the `Agent` tool or bypass permissions. Restart Claude Code if its initial agent directory was newly created, then check actual availability in the session. Never overwrite custom reviewer definitions or silently edit user-level `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
+Report actual delegation, permissions and missing review checks. Never automatically edit `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
 
 ## Everyday usage: short prompts, ticket-first
 
