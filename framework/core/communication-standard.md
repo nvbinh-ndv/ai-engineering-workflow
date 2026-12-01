@@ -74,7 +74,7 @@ The main agent must make execution understandable without asking the developer t
 | **[AGENT]** | After actual launch, on material blocker or handoff, and after coordinator assessment: actual name/ID, bounded responsibility, state, result or blocker, and next owner. Distinguish implementation from review/testing responsibilities. Announce parallel activity only when observed. |
 | **[CHECK]** | At significant verification: command or method, test level, actual result, and what behavior it demonstrates. Report failures or blockers before correction/retry; distinguish code defects from environment issues. |
 | **[FINDING] / [RECOVERY]** | For material review findings or failures: finding ID, source/owner, problem, impact, decision, correction owner, and impacted checks/re-review. Report the correction and its verification separately; a reviewer reports, not silently edits. |
-| **[DELIVER]** | Before ending: use the completion report below, including actual agents, test evidence, review disposition, gaps, and delivery state. |
+| **[DELIVER]** | Before ending: automatically perform the [completion self-audit](quality-gates.md#6-completion-self-audit-existing-g4--deliver), then use the completion report below, including actual agents, test evidence, review disposition, gaps, and delivery state. |
 
 Use short natural-language updates, for example:
 
@@ -160,6 +160,8 @@ Do not automatically give a long tutorial to a junior engineer or assume a senio
 **Half-open date range:** The start is included but the end is excluded. For March 1–3, use `dueDate >= March 1, 00:00` and `dueDate < March 4, 00:00`. This avoids including the first moment of March 4.
 
 ## 7. Suggested completion report (adapt to task size)
+
+**Before sending the final response:** The main agent must perform the [completion self-audit](quality-gates.md#6-completion-self-audit-existing-g4--deliver). For substantial work, reopen these report requirements and the relevant quality gates; compare each applicable field below with the actual evidence and draft result, then fill omissions or disclose gaps. Preserve required scenario-level evidence even when concise. Do not print the internal checklist or a generic audit-success claim instead of the report. A blocked or read-only handoff still needs accurate limits and status.
 
 1. **Result:** Done, Partly done, or Blocked. Say what this applies to.
 2. **Behavior or findings:** Expected versus actual outcome; important acceptance criteria. For a bug, give the **confirmed** root cause or label it **suspected**.
