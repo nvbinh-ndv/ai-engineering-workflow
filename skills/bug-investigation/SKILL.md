@@ -65,7 +65,7 @@ See [`references/reproduction-evidence-example.md`](references/reproduction-evid
 
 ## 6. Report the result (Deliver)
 
-Use clear English and keep the response proportional to the task:
+Before reporting, the main agent automatically applies the completion self-audit in `.ai-workflow/framework/core/quality-gates.md` and rechecks applicable communication-standard fields. For a fix, reconcile original scenarios, post-correction evidence and review; for investigation-only, reconcile evidence and uncertainty without unauthorized side effects. Use clear English and keep the response proportional to the task:
 
 1. **Result:** Done / Partly done / Blocked; specify whether the completed scope was **investigation only** or included an authorized fix.
 2. **Problem:** Reported vs observed behavior, expected result, and the triggering example.
