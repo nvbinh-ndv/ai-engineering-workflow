@@ -89,7 +89,7 @@ A successful static compile or a subset of tests is useful **partial evidence**,
 
 Opening a PR is **not** evidence that G4 passed, and green CI is **not** evidence of authorization to merge or deploy.
 
-## 6. Completion self-audit (existing G4 / Deliver)
+### Completion self-audit (existing G4 / Deliver)
 
 **Main agent: perform this automatically before delivering an engineering task, including partial/blocked handoffs. Do not wait for the developer to request an audit.** For substantial work, reopen the applicable sections of this file and [Communication Standard](communication-standard.md#7-suggested-completion-report-adapt-to-task-size) near completion, even if read earlier. Compare actual task state and evidence with those requirements, not just a draft summary or remembered instructions. Before an authorized remote delivery action, check the applicable G4/G5 conditions; after that action, refresh the confirmed delivery state for the final report. This is part of existing gates and Deliver, not a new gate.
 
@@ -102,7 +102,7 @@ If evidence is missing, complete only safe, authorized, proportionate checks or 
 
 For small tasks, a brief scope/evidence/status check is enough. Keep the audit in working context; no extra files, skill, agent, checklist output or separate approval ritual by default. A delegated worker checks its own handoff evidence; only the main agent audits the integrated result and user-facing delivery. The evidence and accurate report, not a statement that an audit was performed, demonstrate compliance.
 
-## 7. Minimum completion report
+## 6. Minimum completion report
 
 Keep the report short for small tasks. For meaningful changes, include:
 
