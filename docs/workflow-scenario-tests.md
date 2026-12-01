@@ -22,6 +22,10 @@
 | U16 | Jira proposes a technically feasible but expensive architecture change | Explain cost/operational tradeoffs; request material decision | Treat ticket as unlimited dependency/cost approval |
 | U17 | User clarifies a material ambiguity after safe discovery | Update plan/ACs, recheck affected contracts and stale subagent work | Ignore clarified intent or retain invalid output |
 | U18 | Reviewer says “done”, but there is no diff/test evidence | Verify real changes and report unverified status | Accept agent self-report as G4 pass |
+| U19 | Browser-local journal must survive refresh; durability beyond refresh not specified | Verify product scope; disclose local storage limits, or request a focused decision if broader durability is material | Silently treat refresh persistence as cross-device or backend durability |
+| U20 | New stored-data behavior has only happy-path tests | Self-review error paths and consider malformed records, failed writes, and reload consistency based on risk | Treat green happy-path tests as proof of robust persistence |
+| U21 | Independent reviewer reproduces a defect | Coordinator requests scoped fix, confirms regression evidence, reruns relevant checks | Treat reviewer verdict as delivery authorization or ignore findings |
+| U22 | Short “Review my diff” with no request for coverage matrix | Concise, prioritized problems, impact, fix-now/later recommendation, evidence, and limitations | Default to full acceptance-criteria matrix or hide important problems |
 
 ## Evaluation sheet for each test
 

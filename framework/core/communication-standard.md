@@ -61,6 +61,12 @@ For an **approval-requiring decision**, state:
 
 An approval request is **not itself an approval**. Follow the authority and tool restrictions in `decision-authority.md`.
 
+### Visible checkpoints and evidence, without noise
+
+For meaningful implementation, tell the developer the chosen approach, important trade-offs, and intended checks **after discovery and before editing**. Ask for a decision only when material. On completion, summarize what the tests actually demonstrated and important unverified behavior. Trivial tasks need no ceremonial checkpoints or long execution logs.
+
+For a direct code review, lead with **what is wrong, what could happen, fix now or later, and how to correct it**. Include a concrete example, affected source location, and verification status when useful. Keep acceptance-criteria matrices and exhaustive test lists for explicit requests or material uncovered gaps, not as the default output. A concise report must still disclose significant risks.
+
 ## 4. Use consistent status vocabulary
 
 Different statuses answer different questions. Keep them separate.

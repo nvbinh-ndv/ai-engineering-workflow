@@ -121,6 +121,26 @@ If information is missing, look in the ticket and code before asking. If a mater
 
 The framework Git repository is the canonical source for shared instructions and examples. Each application owns its project facts, tickets, source code, and actual tool permissions. Jira/MCP integration is optional future work; it is not required for adoption.
 
+### Update an existing application after a framework release
+
+Updating is a **reviewed sync**, not first-time installation. From a directory containing both repositories (adjust paths as needed):
+
+```bash
+SOURCE=./ai-engineering-workflow
+TARGET=./opportunity-lab
+
+# Protect existing work and compare before overwriting shared instructions.
+git -C "$TARGET" status --short
+diff -qr "$SOURCE/framework" "$TARGET/.ai-workflow/framework" || true
+diff -qr "$SOURCE/docs" "$TARGET/.ai-workflow/docs" || true
+diff -qr "$SOURCE/skills" "$TARGET/.agents/skills" || true
+diff -u "$SOURCE/framework/providers/codex/AGENTS.md" "$TARGET/AGENTS.md" || true
+```
+
+Review differences, then **copy or merge only shared instructions**. Preserve app-specific customizations and any nested instructions; never blindly replace an existing root `AGENTS.md`. **Do not overwrite `.ai-workflow/project-profile.md`**: the generated profile belongs to the application. Review the final application diff and refresh materially stale profile entries separately. Restart the coding-agent session to test whether the updated instructions are loaded.
+
+For Claude Code or Gemini CLI, use the appropriate provider entry and skills directory.
+
 ## Which AI workflow files belong in Git?
 
 The copied `framework/`, `docs/`, provider entry file, and skills are versioned **shared instructions**. Commit them when adopting the framework. The AI generates `.ai-workflow/project-profile.md` during approved first-run initialization; review and **commit it once**, then update it only when important project facts or decisions change. Do **not** rewrite it for every task.
