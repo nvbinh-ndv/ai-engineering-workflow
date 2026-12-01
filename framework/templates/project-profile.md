@@ -61,7 +61,7 @@ Only mark **Verified** after executing the check in an approved environment and 
 
 - **Selected provider and instruction file:** Not yet confirmed.
 - **Relevant skill discovery path:** Not yet confirmed.
-- **Subagent capability:** Not verified. Do not assume available.
+- **Subagent capability:** Session-specific; not verified here. During initialization report configured / current-session available / execution-probe status in the user-facing result per `.ai-workflow/framework/core/runtime-capability-check.md`. Do **not** commit volatile user-machine settings or label this project profile as proof of delegation in a future session.
 - **Parallel work isolation:** Not verified. Use single/sequential work until demonstrated safe.
 - **Handoffs:** Main agent creates them when delegation is worthwhile; see `.ai-workflow/framework/core/agent-orchestration.md` and `.ai-workflow/framework/templates/agent-handoff-template.md`.
 
