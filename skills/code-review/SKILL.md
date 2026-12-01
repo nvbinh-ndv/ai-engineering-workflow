@@ -65,6 +65,8 @@ Use [`references/actionable-finding-example.md`](references/actionable-finding-e
 
 ## 5. Report to the correct owner
 
+Before a direct review report, the main agent automatically applies the completion self-audit in `.ai-workflow/framework/core/quality-gates.md` and relevant communication-standard fields. A delegated reviewer checks only its own handoff against scope, baseline, actual evidence, findings and limitations; the coordinator owns integrated delivery. Do not turn a read-only audit into implementation or imply tests ran.
+
 - In a delegated review, return findings and evidence **to the coordinator**, which decides corrections and owns overall G4 verification. Assign a short finding ID to each material issue and report the actual reviewed baseline, severity, impact, evidence, recommended correction and recheck. Include limitations of access or permission enforcement. Do not edit or fix findings in the delegated read-only role, and do not mark the overall feature Verified.
 - The coordinator announces actual reviewer launches/handoffs, finding disposition, correction owner, impacted checks and independent re-review status under the shared communication standard. Distinguish a review of the original diff from a review of the corrected diff. A direct review remains read-only unless separately authorized.
 - In a direct user review, lead with the **delivery decision** (for example, “Fix one issue before delivery; the other can wait”). For each actionable finding, explain in simple language **the problem, its user-visible impact (with an example when helpful), fix-now/fix-later priority, recommended correction, and evidence**. Include severity and confidence.
