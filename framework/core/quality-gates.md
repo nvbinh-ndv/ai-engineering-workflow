@@ -82,12 +82,25 @@ A successful static compile or a subset of tests is useful **partial evidence**,
 
 ## 5. Delivery sequence and gate G5
 
-1. **Local implementation and G4:** Verify the combined result and report limits. If a check is blocked, say so before remote publication.
+1. **Local implementation and G4:** Verify the combined result and report limits. Apply the completion self-audit below before authorized remote delivery and before the final handoff. If a check is blocked, say so before remote publication.
 2. **Remote PR publication (only if requested/authorized):** Check the intended repository/branch, allowed tool access, and scope. A PR can be opened **before CI and human review complete**, because those checks often run on the PR. **CI-only verification exception:** If required G4 verification cannot run locally but needs CI that only runs on a PR, an explicitly authorized **draft PR** may be created when project policy permits it. Keep G4 **pending/blocked**, label missing checks and risk clearly, prohibit merge/release, and use CI evidence to re-evaluate G4. A draft PR is not a risk waiver or proof the implementation is correct.
 3. **PR checks:** Track and accurately report CI/review status — passed, failed, pending, or unknown. Failed checks enter the main workflow's correction loop.
 4. **Merge or release:** Treat as **a new authorization boundary**. Require the project-specific approval and enforced checks. Do not merge/release just because a PR exists or CI is green.
 
 Opening a PR is **not** evidence that G4 passed, and green CI is **not** evidence of authorization to merge or deploy.
+
+### Completion self-audit (existing G4 / Deliver)
+
+**Main agent: perform this automatically before delivering an engineering task, including partial/blocked handoffs. Do not wait for the developer to request an audit.** For substantial work, reopen the applicable sections of this file and [Communication Standard](communication-standard.md#7-suggested-completion-report-adapt-to-task-size) near completion, even if read earlier. Compare actual task state and evidence with those requirements, not just a draft summary or remembered instructions. Before an authorized remote delivery action, check the applicable G4/G5 conditions; after that action, refresh the confirmed delivery state for the final report. This is part of existing gates and Deliver, not a new gate.
+
+- **Scope and intent:** Reconcile approved acceptance criteria, changes, assumptions, unrelated edits and deferred decisions. Check the original visible scenario/evidence plan, including stable IDs, added cases and material gaps. If a required pre-implementation checkpoint was omitted, acknowledge it; a reconstructed plan is not evidence it happened before edits.
+- **Final evidence:** Check actual assertions, commands/results, environments and retained versus one-time evidence against each applicable material scenario. Verify evidence applies to the final relevant working tree or reviewed revision; identify changes after a check and rerun impacted checks as needed. Timestamps or a prior green run alone do not establish revision equivalence. Unaffected evidence may be reused with a reason; do not rerun everything by default.
+- **Review and ownership:** Reconcile actual agents, responsibilities, handoffs, findings, dispositions, correction owners, affected verification and independent re-review status. Never infer independence or approval from self-review.
+- **Report and delivery:** Compare the intended final response with every applicable minimum-report field below and the communication standard. Fill omissions using actual evidence, preserve the scenario-to-evidence map (or accessible grouped map), state limitations, and verify actual local/PR/CI/review/release state and next decision.
+
+If evidence is missing, complete only safe, authorized, proportionate checks or corrections and re-audit affected items. Respect read-only scope; do not run commands with unauthorized side effects or edit files to make a report complete. If a required check remains failed, blocked, not run or unverified, keep G4 pending and report Partly done / Blocked as appropriate, with the specific gap and next action. A risk exception follows existing policy and is not a passed check. Do not claim a missing checkpoint occurred, invent evidence, expand scope or repeat retries without new evidence.
+
+For small tasks, a brief scope/evidence/status check is enough. Keep the audit in working context; no extra files, skill, agent, checklist output or separate approval ritual by default. A delegated worker checks its own handoff evidence; only the main agent audits the integrated result and user-facing delivery. The evidence and accurate report, not a statement that an audit was performed, demonstrate compliance.
 
 ## 6. Minimum completion report
 

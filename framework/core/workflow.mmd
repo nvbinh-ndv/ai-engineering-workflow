@@ -43,7 +43,7 @@ flowchart TD
     Q --> F
     P -->|No| X
 
-    N -->|Yes| R["6. DELIVER<br/>Report verified scope and limits<br/>Partly done if requirements remain deferred"]
+    N -->|Yes| R["6. DELIVER<br/>Completion self-audit · evidence and report<br/>Report verified scope and limits<br/>Partly done if requirements remain deferred"]
     R --> S{"Remote PR action requested<br/>and authorized?"}
     S -->|No| T["Hand off local result"]
     S -->|Yes| U["Publish branch / create or update PR<br/>Only with permission"]
@@ -58,7 +58,7 @@ flowchart TD
     T --> AA
     W --> AA
     Z --> AA
-    AA --> AB([Finish with accurate task status])
+    AA --> AB([Finish with audited, accurate task status])
 
     classDef decision fill:#fff1db,stroke:#a66a18,color:#3c2b10,stroke-width:1px
     classDef work fill:#e9f2ff,stroke:#366fac,color:#162d47,stroke-width:1px
