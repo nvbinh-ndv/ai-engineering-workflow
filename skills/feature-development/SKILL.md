@@ -81,7 +81,7 @@ Select relevant scenario classes by risk, not as an exhaustive checklist: normal
 
 ## 6. Report and hand off (Deliver / G5–G6)
 
-Report concisely according to `.ai-workflow/framework/core/communication-standard.md`:
+Before reporting, the main agent automatically performs the completion self-audit in `.ai-workflow/framework/core/quality-gates.md`, reopens the applicable report fields and reconciles final-tree evidence with the original scenario plan. Fill omissions or disclose missing checks; never reconstruct a plan and claim it was published before edits. Then report concisely according to `.ai-workflow/framework/core/communication-standard.md`:
 
 1. **Result:** Done / Partly done / Blocked, with the scope of that result.
 2. **Behavior and changes:** What works, key files/contract changes, and unresolved requirements.
