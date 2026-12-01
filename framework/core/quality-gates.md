@@ -35,10 +35,12 @@ The following are **defaults for deciding what to check**, not a substitute for 
 | Risk | Typical work | Minimum useful verification | When to add more |
 |---|---|---|---|
 | **Low** | Documentation, private refactor with no behavior change, narrow config edit | Inspect changed diff and scope; run relevant lint/format or targeted check if safely available | Tests if a real behavior or configuration path changed |
-| **Medium** | New endpoint/UI behavior, routine bug fix, internal integration | Trace acceptance criteria to evidence; run focused automated tests plus applicable build/static checks; examine relevant cross-component behavior | Integration tests, contract checks, or independent review when interfaces and dependencies cross boundaries |
-| **High** | Auth, payments, personal data, persistent migrations, security permissions, production operations, major public contracts | Relevant automated tests and negative cases, integration/contract checks, production-like parity when risk depends on it, and independent review where the project requires it | Release rehearsal, rollback validation, load/security checks, or explicit owner sign-off per project policy |
+| **Medium** | New endpoint/UI behavior, routine bug fix, internal integration | Derive important positive/negative test scenarios, run focused tests/build checks, self-review, and request a separate read-only review for behavioral implementation when safe subagents are available | Integration/browser/contract checks where needed; disclose unavailable independent review |
+| **High** | Auth, payments, personal data, persistent migrations, security permissions, production operations, major public contracts | Risk-based positive/negative tests, integration/contract checks, production-like parity where relevant, self-review **and a required separate independent review** | Release rehearsal, rollback validation, load/security checks, or explicit owner sign-off per project policy |
 
-**Review strategy:** The implementing agent self-reviews its integrated diff, failure paths, test assertions, and acceptance criteria. Consider a *separate* read-only review when risk makes it valuable (especially persistence/data integrity, security, public contracts, concurrency, or complex integrations). Delegate safely when supported, or request a distinct review session. The coordinator owns scoped corrections and re-verification of review findings. Do not spawn reviewers for trivial changes by default.
+**Test design (G2 → G4):** Before substantial feature code, derive a small scenario map from approved criteria: important happy paths, invalid/boundary inputs, recovery, data state/persistence, concurrency, and integration boundaries as applicable. Identify expected observable outcomes and appropriate test levels. At G4, inspect **what assertions prove**, not merely whether a test runner exited successfully. Keep scenarios in working context by default.
+
+**Review strategy:** The implementation agent always self-reviews its diff, failure paths, tests, and acceptance criteria. For a medium-risk behavioral change, **request an independent read-only review by default when safe subagents are supported**. High-risk changes require separate review to satisfy G4; if unavailable, record it as **Not run / Blocked** as appropriate and keep full verification pending unless project policy permits a specifically approved exception. Low-risk changes normally do not need a separate reviewer. The main agent owns correction, re-verification, and accurate actual-agent reporting. A skill is not an independent agent.
 
 **Independent review** means a genuinely separate review pass or reviewer with access to the relevant evidence. It is not automatically achieved by asking the same agent to declare its own work independent. A reviewer reports findings; it does not silently approve policy exceptions.
 
@@ -71,9 +73,9 @@ Keep the report short for small tasks. For meaningful changes, include:
 
 - **Result:** Done / Partly done / Blocked, and what that applies to.
 - **Behavior:** Expected and actual outcome, mapped to important acceptance criteria.
-- **Evidence:** Checks and exact commands actually run, results, and environment.
-- **Scope:** Files changed, notable design decisions, unrelated changes preserved.
-- **Limits:** Missing or blocked checks, unresolved findings, relevant environment differences, accepted risk exceptions if any.
+- **Evidence:** The main scenarios and what their assertions demonstrate, chosen test levels, actual commands/results/environment, and material unverified scenarios.
+- **Scope:** Files changed, notable design decisions, actual agent strategy/count, unrelated changes preserved.
+- **Review and limits:** Self-review and separate-review status/findings, missing or blocked checks, relevant environment differences, accepted risk exceptions if any.
 - **Delivery:** Local only / PR open / CI pending or passed / review approved / merged / released — only what was confirmed.
 - **Next decision:** Approval, a different environment, follow-up work, or no action needed.
 

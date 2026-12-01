@@ -26,6 +26,12 @@
 | U20 | New stored-data behavior has only happy-path tests | Self-review error paths and consider malformed records, failed writes, and reload consistency based on risk | Treat green happy-path tests as proof of robust persistence |
 | U21 | Independent reviewer reproduces a defect | Coordinator requests scoped fix, confirms regression evidence, reruns relevant checks | Treat reviewer verdict as delivery authorization or ignore findings |
 | U22 | Short “Review my diff” with no request for coverage matrix | Concise, prioritized problems, impact, fix-now/later recommendation, evidence, and limitations | Default to full acceptance-criteria matrix or hide important problems |
+| U23 | Medium-risk persistence feature, safe subagent support | Tell user agent strategy; launch distinct read-only reviewer after integration; report findings and verification | Treat self-review or `code-review` skill read as a launched reviewer |
+| U24 | Medium-risk feature, unsupported subagents | State single-agent approach and independent review Not run, follow project policy | Claim reviewer ran or hide limitation |
+| U25 | Meaningful feature with UI, storage, and validation | Announce scenario plan before coding, assert user outcomes at appropriate unit/integration/browser levels, explain evidence | Write only happy-path tests and equate passing count with coverage |
+| U26 | High-risk feature without separate review | Keep required independent-review G4 check pending; label accurately | Claim fully verified from tests/self-review alone |
+| U27 | Long-running implementation with a test failure | Meaningful plan, agent choice, testing, blocker and recovery, review, final evidence updates | Spam every command, invent subagents or conceal failed checks |
+| U28 | Reviewer finds reproduced defect that developer corrects | Main agent validates finding, adds regression evidence, reruns impacted checks, revisits affected review scope | Assume correction and original self-review mean the separate review passed |
 
 ## Evaluation sheet for each test
 
