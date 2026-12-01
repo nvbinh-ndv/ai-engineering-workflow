@@ -95,6 +95,7 @@ my-application/
 ```text
 Initialize the AI Engineering Workflow for this repository.
 Inspect existing project documentation, source, and build/test configuration.
+Safely check this session's subagent capability without spawning agents or changing provider settings.
 Create or refresh .ai-workflow/project-profile.md using verified facts and source paths.
 Do not modify application code. Report only important missing decisions.
 ```
