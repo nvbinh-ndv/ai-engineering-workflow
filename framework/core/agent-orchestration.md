@@ -20,7 +20,7 @@ After understanding the task and inspecting enough relevant project context, ask
 
 1. Are there genuinely independent work items, or would a separate investigation/review provide useful evidence?
 2. Are requirements and any shared API/data contracts clear enough for each task?
-3. Does the selected coding tool actually support the needed subagents and approved tool access?
+3. Does this **current session** actually expose the required subagent tools with appropriate permissions? Follow [Runtime Capability Check](runtime-capability-check.md) rather than assuming installation/configuration or a previous session proves live support.
 4. Can file ownership and workspaces be managed without conflicting concurrent edits?
 5. Is the expected improvement in quality or elapsed time worth the coordination and token cost?
 
