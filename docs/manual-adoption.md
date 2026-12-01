@@ -103,7 +103,7 @@ Claude Code's `Agent` tool supports **dynamically selected subagents** for explo
 
 For example, a large full-stack feature may use two parallel bounded implementation agents after its API contract is settled, then a separate read-only reviewer after integration. For small tasks, one main agent is enough. Claude's experimental agent teams and its separately documented scripted dynamic workflows are optional advanced mechanisms; neither is required for our normal orchestration.
 
-Report actual delegation, permissions and missing review checks. Never automatically edit `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
+For independent review, ensure the selected worker's **actual tools are read-only**, rather than relying only on a prompt prohibition. Built-in Explore may suffice for static code review; otherwise report the limitation or use an explicitly authorized restricted reviewer. Avoid putting parallel writers in the same files and ensure a reviewer sees the actual working-tree changes, including uncommitted ones. Report actual delegation, permissions and missing review checks. Never automatically edit `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
 
 ## Everyday usage: short prompts, ticket-first
 
