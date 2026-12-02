@@ -77,13 +77,13 @@ End the turn with **[PLAN — Awaiting approval]**, the plan/version and a direc
 
 ### Required visibility checkpoints for substantial work
 
-The main agent must make execution understandable without asking the developer to read raw tool logs. For nontrivial features, investigations, reviews, or delegated work, use the following short, user-visible messages where the tool supports progress output. Labels are plain text, not a provider API or a fixed sequence of agents. Combine adjacent checkpoints when appropriate, but do not omit their applicable evidence. Simple tasks remain concise; a single approach/result update can suffice.
+The main agent must make execution understandable without asking the developer to read raw tool logs. For nontrivial features, investigations, reviews, or delegated work, use the following short, user-visible messages where the tool supports progress output. Labels are plain text, not a provider API or a fixed sequence of agents. Combine adjacent checkpoints when appropriate, but do not omit their applicable evidence. Simple tasks remain concise; for implementation use a short plan-and-approval turn followed by a brief result, while read-only tasks may use a single approach/result update.
 
 | Checkpoint | Required content and timing |
 |---|---|
 | **[PLAN]** | After discovery: present the versioned reviewable plan and await explicit approval before any implementation; read-only tasks use an evidence plan. |
-| **[STRATEGY]** | Before execution: main-only, sequential delegation, or parallel delegation; why that choice is useful/safe; planned task owners and dependencies when delegated; whether independent review is planned and why. Planned agents are not launched agents. |
-| **[TEST PLAN]** | Before substantial behavioral edits/delegation: make scenario IDs mapped to acceptance criteria, observable expected outcomes in a suitable format, intended test level, automated/manual method and retained/one-time intent inspectable; for large plans show a grouped summary plus accessible detailed plan, critical scenarios and gaps. Follow [Quality Gates](quality-gates.md#scenario-driven-testing-g2--g4). For investigation/review-only, state the evidence plan instead; do not run unauthorized checks. |
+| **[STRATEGY]** | In the plan submitted for implementation approval (or before read-only delegated work): main-only, sequential delegation, or parallel delegation; why that choice is useful/safe; planned task owners and dependencies when delegated; whether independent review is planned and why. Planned agents are not launched agents. |
+| **[TEST PLAN]** | In the plan submitted for substantial behavioral implementation approval: make scenario IDs mapped to acceptance criteria, observable expected outcomes in a suitable format, intended test level, automated/manual method and retained/one-time intent inspectable; for large plans show a grouped summary plus accessible detailed plan, critical scenarios and gaps. Follow [Quality Gates](quality-gates.md#scenario-driven-testing-g2--g4). For investigation/review-only, state the evidence plan instead; do not run unauthorized checks. |
 | **[PROGRESS]** | At meaningful milestones: completed work, current owner, next step, and changes to the plan. |
 | **[AGENT]** | After actual launch, on material blocker or handoff, and after coordinator assessment: actual name/ID, bounded responsibility, state, result or blocker, and next owner. Distinguish implementation from review/testing responsibilities. Announce parallel activity only when observed. |
 | **[CHECK]** | At significant verification: command or method, test level, actual result, and what behavior it demonstrates. Report failures or blockers before correction/retry; distinguish code defects from environment issues. |
@@ -95,10 +95,10 @@ Use short natural-language updates, for example:
 ```text
 [STRATEGY] Main agent implements the tightly coupled change; one separate reviewer is planned for stored-data risk.
 [TEST PLAN] S1 (AC1) — Given a saved entry, when storage is reopened, then the same entry is returned. Integration, automated retained test.
-[TEST PLAN] S2 (AC2) — Given a blank title, when submitted, then reject it without changing saved entries. Integration, automated retained test.
+[TEST PLAN] S2 (AC2) — Input: blank title; expected: rejection and saved entries unchanged. Integration, automated retained test.
 [PLAN — Awaiting approval] Plan v1 presented; no implementation started.
 
-[PLAN] Developer approved v1; implementation can begin.
+[PLAN] In the next turn, after explicit developer approval of v1 and baseline check: implementation can begin.
 
 [AGENT] Started review-1: inspect integrated diff; read-only restrictions confirmed.
 [FINDING R1] review-1 reports a duplicate-write risk. Main agent will verify and correct it.
