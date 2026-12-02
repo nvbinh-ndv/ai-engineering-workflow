@@ -24,7 +24,7 @@ This workflow aims to help your assistant:
 - **Keep engineering boundaries clear** — ask before material scope/design changes and respect the tool's actual permissions.
 - **Verify and explain results** — distinguish code changes from passed checks, blocked tests, PR status, and release readiness.
 
-The developer can still give a **short prompt or paste a Jira ticket**. They do not have to fill in planning templates, select an agent count, or write handoff documents. **Ordinary prompts do not create new workflow files or clutter Git status.**
+The developer can still give a **short prompt or paste a Jira ticket**. They do not have to fill in planning templates, select an agent count, or write handoff documents. **Ordinary prompts do not create tracked workflow files or clutter Git status.** The agent presents a reviewable, proportionate implementation plan, stops for explicit developer approval, then implements the approved version. For larger plans it may use an accessible native plan interface or authorized document.
 
 ## Quick start: add the workflow to your project
 
@@ -118,7 +118,7 @@ The [main workflow diagram](framework/core/workflow.mmd) defines **seven enginee
 flowchart LR
     A["Prompt or ticket"] --> B["1. Understand"]
     B --> C["2. Explore + validate"]
-    C --> D["3. Plan"]
+    C --> D["3. Plan + developer approval"]
     D --> E["4. Execute"]
     E --> F["5. Verify"]
     F --> G["6. Deliver"]
@@ -129,7 +129,7 @@ flowchart LR
 
 1. **Understand:** Determine the goal, task type, scope, and allowed actions.
 2. **Explore:** Inspect the ticket and relevant repo; check claims and proposed solutions against evidence.
-3. **Plan:** Agree on acceptance criteria, important contracts, verification, and any required approvals.
+3. **Plan:** Present the proposed solution, impact, adaptive testing strategy and execution approach; stop for explicit developer approval before implementation. Revise the plan if feedback changes it.
 4. **Execute:** Work with one agent by default; [delegate](framework/core/agent-orchestration.md) only when it clearly helps.
 5. **Verify:** Check changes against the acceptance criteria; mark checks Passed, Failed, Blocked, Not run, or Not applicable.
 6. **Deliver:** Report what changed, what was actually verified, and the status of any PR, CI, or release actions.
