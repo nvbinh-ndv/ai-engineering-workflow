@@ -1,7 +1,7 @@
 flowchart TD
     A([Enter: scoped task from main workflow]) --> B{"Subagents supported<br/>and authorized?"}
     B -->|No| S["Main agent executes<br/>with one agent or sequential steps"]
-    B -->|Yes| C{"Shared requirements and<br/>contracts approved?"}
+    B -->|Yes| C{"Current implementation plan,<br/>requirements and contracts approved?"}
     C -->|No| X["Return blocked outcome<br/>Missing contract or approval"]
     C -->|Yes| D["Build dependency graph and handoffs<br/>Define ownership, permissions, evidence"]
 
@@ -19,7 +19,7 @@ flowchart TD
     J -->|Yes| K["Classify and pause affected tasks<br/>Keep independent work safe"]
     K --> L{"Targeted recovery authorized<br/>and supported by new evidence?"}
     L -->|No| X
-    L -->|Yes| M["Revise tasks or approved contract<br/>Notify affected agents; recheck dependencies"]
+    L -->|Yes| M["Revise tasks; obtain approval for material plan changes<br/>Notify affected agents; recheck dependencies"]
     M --> E
     J -->|No| N["Verify returned task outcomes<br/>Unlock dependent tasks"]
     N --> O{"Required delegated tasks<br/>still incomplete?"}
