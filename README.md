@@ -132,7 +132,7 @@ flowchart LR
 3. **Plan:** Present the proposed solution, impact, adaptive testing strategy with planned test-code changes and applicable project coverage strategy, and execution approach; stop for explicit developer approval before implementation. Revise the plan if feedback changes it.
 4. **Execute:** Work with one agent by default; [delegate](framework/core/agent-orchestration.md) only when it clearly helps.
 5. **Verify:** Check changes against the acceptance criteria; mark checks Passed, Failed, Blocked, Not run, or Not applicable.
-6. **Deliver:** Report what changed, what was actually verified, and the status of any PR, CI, or release actions.
+6. **Deliver:** Report what changed, what was actually verified, and the status of any authorized PR, CI, or release actions. After implementation, offer an optional engineering review document; generate it only on request/acceptance, without automatic PR descriptions or publication.
 7. **Improve:** Capture useful lessons when warranted, without producing unnecessary documentation.
 
 The workflow can loop back to planning or execution when tests fail or new evidence changes the design. **Seven stages do not mean seven agents.** The main agent remains responsible for integration and final verification.
