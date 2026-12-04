@@ -25,7 +25,7 @@ A "review and fix" request must have clear edit authorization; review first, the
 
 - Identify what is under review: uncommitted diff, a commit range, branch comparison, or PR. Record the **base and head** when available. If none is specified, use an available safe local diff and state what you reviewed.
 - Examine the changed lines and enough neighboring behavior, contracts, and tests to assess impact.
-- Distinguish **introduced or worsened issues** from pre-existing defects and unrelated concerns. If the intended behavior is unclear, state the uncertainty and seek a material decision rather than inventing requirements.
+- Distinguish **introduced or worsened issues** from pre-existing defects and unrelated concerns. If the intended behavior is unclear, state the uncertainty and seek a material decision rather than inventing requirements. Where an approved analysis exists, compare actual behavior to its business rules, edge cases, preserved flows, scope and acceptance criteria, not merely the ticket title or technical design. Flag unsupported product choices and requirement drift; remain read-only.
 - For an independent review, use the actual diff and trusted sources; another agent's summary is context, **not proof**. Independence requires a genuinely separate review pass, not the author certifying its own work.
 
 ## 2. Look for consequential problems

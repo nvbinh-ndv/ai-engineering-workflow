@@ -25,7 +25,7 @@ Do not use for investigation-only defects, independent review of existing change
 
 ## 1. Define intended behavior (Understand / G1)
 
-- Restate the goal, expected user-visible behavior, acceptance criteria, and important non-goals.
+- Analyze the goal, affected users/system, expected user-visible behavior, business rules, meaningful edge cases, acceptance criteria, and important non-goals. Explain these in the developer-readable Requirement Analysis under the shared request-validation policy; do not just restate the ticket.
 - Identify compatibility requirements, failure paths, and unknown product rules. Ask about decisions that materially affect behavior; do not silently choose them.
 - For read-only planning, propose the design without changing files.
 
@@ -37,9 +37,9 @@ Do not use for investigation-only defects, independent review of existing change
 - Identify affected modules, shared contracts (API/events/data), migrations, security/privacy implications, and failure/rollback concerns where relevant.
 - Agree on acceptance criteria, contract shape, ownership, and minimum verification before independent work begins. Present a reviewable plan for every implementation task; a trivial edit needs only a short terminal plan.
 - Obtain approval for material design or scope changes **not already authorized**. An approved schema design does not authorize running a migration on persistent data.
-- For implementation, present the versioned engineering execution plan defined in the communication standard before editing: expected behavior, chosen design and material trade-offs, affected areas/impact, adaptive testing and execution strategy. Stop the turn awaiting explicit approval. On feedback revise and present the new version; on approval revalidate the baseline and proceed within scope. Don't narrate every internal step. Apply request validation before selecting materially different persistence or API semantics.
+- For implementation, present the versioned engineering execution plan defined in the communication standard before editing: sufficient requirement analysis (current versus expected flow with evidence, material rules, exceptions, scope and decisions), chosen design and material trade-offs, affected areas/impact, adaptive testing and execution strategy. Stop the turn awaiting explicit approval. On feedback revise and present the new version; on approval revalidate the baseline and proceed within scope. Don't narrate every internal step. Apply request validation before selecting materially different persistence or API semantics.
 
-**Required visible checkpoints:** For substantial work, follow the communication standard's required visibility checkpoints. Publish [PLAN], [STRATEGY] and [TEST PLAN] before substantial edits or delegated execution. Keep them short; do not leave the execution mode or expected test scenarios implicit.
+**Required visible checkpoints:** For substantial work, follow the communication standard's required visibility checkpoints. Publish [PLAN], [STRATEGY] and [TEST PLAN] before substantial edits or delegated execution. Keep progress summaries concise, but do not truncate the decision-relevant plan; ensure the complete requirement analysis and design/testing details are accessible before approval. Do not leave the execution mode or expected test scenarios implicit.
 
 ### Design test scenarios and test implementation before feature code
 

@@ -17,22 +17,27 @@
 
 - **Source:** User prompt / pasted ticket / referenced path / issue link (record actual source).
 - **Type:** Feature / Bug / Review / Investigation / Cleanup / Other.
-- **Requested outcome and scope:** Short plain-English summary, faithful to the source.
+- **Requested outcome and scope:** Plain-English summary, faithful to the source; expand in Requirement Analysis below.
 - **Action authorized by the request:** Read-only / Plan preparation awaiting implementation approval / Approved scoped implementation / Other explicitly authorized action.
 - **Affected behavior and non-goals:** Record only if relevant.
 - **User-suggested cause or implementation:** Label as reported/proposed, not proven or automatically selected.
 
-## Requirements and evidence
+## Requirement Analysis (before technical solution)
 
-| Item | Expected observable behavior or requirement | Basis |
+Use the relevant dimensions from [Request Validation](../core/request-validation.md#requirement-analysis-for-the-developer). Write so a developer who has not read the ticket can understand the requirement independently of the implementation design. Expand material rules and edge cases; omit irrelevant fields rather than filling a form.
+
+- **Context and objective:** Problem, affected users/consumers or system, desired outcome and reason if known.
+- **Current behavior and evidence:** Relevant current flow, constraints and gaps; source paths/symbols/contracts/tests or reproduction; distinguish observed, code-derived, reported and unknown behavior.
+- **Expected behavior and business rules:** Explain the proposed user/system flow, rules, state changes, inputs/outputs, permissions and effects as relevant. Use a concrete before/after example, table or diagram when useful.
+- **Edge cases and related flows:** Material exceptions, boundary/failure/recovery cases and existing behavior to preserve; expected outcomes or unresolved rules.
+- **Scope, dependencies and non-goals:** What changes and what remains outside this task; relevant contracts and constraints.
+- **Assumptions, contradictions and decisions:** Distinguish explicit requests, supported existing rules, derived criteria, proposed behavior and unknowns; include evidence, recommendation and concrete decision with consequences where needed. Do not invent approval.
+
+| Criterion | Observable expected behavior | Basis / decision |
 |---|---|---|
-| AC-1 | Derived from source when available | Explicit / Inferred; source path or user statement |
+| AC-1 | Relevant outcome and boundary | Explicit / existing rule / derived candidate / proposed; source or owner decision |
 
-- **Observed current behavior versus reported behavior:** For bugs, distinguish clearly; otherwise omit.
-- **Relevant project conventions and contracts:** Paths or decisions, not pasted tutorials.
-- **Material conflicts and evidence:** Ticket versus code/doc behavior, when relevant; distinguish intended behavior from observed implementation.
-- **Material questions needing a decision:** Include a recommendation and one clear question; otherwise write `None`.
-- **Nonblocking assumptions / unresolved evidence:** Label clearly; never invent approval.
+Keep the same criterion IDs in solution, testing and verification; revise affected sections together when requirements change. A concise task may need only a short integrated explanation rather than this table.
 
 ## Plan and decision boundaries
 
@@ -58,7 +63,7 @@
 |---|---|---|---|
 | S1 / AC-1 | Relevant behavior | Reuse, extend, create or one-time check | Not run until executed |
 
-**Approval checkpoint:** Present all material details in a reviewable format, ask for approval/feedback and end the turn without implementing. Revise and present a new version if requested; no repeat approval for routine choices within an approved plan. A read-only task can return findings without implementation approval.
+**Approval checkpoint:** Check that the developer can understand the requirement and evaluate the complete proposed solution, impact, tests/coverage and execution approach without reading the original ticket or raw logs. Present all material details and unresolved decisions in a reviewable format, ask for approval/feedback of the clear scope and end the turn without implementing. Revise and present a new version if requested; no repeat approval for routine choices within an approved plan. A read-only task can return findings without implementation approval.
 
 ## Completion (after execution)
 
