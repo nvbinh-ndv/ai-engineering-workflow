@@ -8,7 +8,7 @@
 
 - **Task ID / role:**
 - **Phase and approved plan/version:** Read-only planning or approved implementation; no implementation before explicit plan approval. Include relevant repository/module testing policies and ownership.
-- **Goal and independently checkable acceptance criteria:**
+- **Goal and independently checkable acceptance criteria:** Include the relevant approved current/expected behavior, business rules, edge cases, scope/non-goals and material owner decisions, with criterion IDs and source references. Distinguish unresolved choices; escalate them rather than inventing behavior.
 - **Relevant scenario IDs and expected behavior:** preconditions/input, action and expected outcome in an appropriate format, planned test levels/methods, and evidence needed; only for applicable work.
 - **Planned test implementation and coverage ownership:** Relevant production paths, scenario IDs, test files/suites to reuse/extend/create, assertions and fixtures, applicable coverage policy/metric/scope/threshold, measurement commands and baseline/gaps if known. Escalate material scope or policy changes; no invented threshold.
 - **Inputs:** Ticket/requirements, approved API or data contract and version/path, relevant source files. Distinguish confirmed requirements from user-reported hypotheses and unresolved decisions; do not delegate an unapproved business choice.
