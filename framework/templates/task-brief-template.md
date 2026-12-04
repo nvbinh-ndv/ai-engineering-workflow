@@ -53,6 +53,7 @@
 - **Test implementation:** Changed production paths, scenario IDs, existing tests to reuse/extend and proposed new test locations, key assertions/fixtures and boundaries, retained vs one-time intent, responsible owner. Explain how tests address behavior and coverage gaps; plan baseline measurement and shortfall recovery if needed. No invented threshold or precise forecast.
 - **Verification strategy:** Suitable levels/methods, actual boundaries and dependencies, integration/E2E inclusion or exclusion rationale, data/environment/permissions, execution sequence, required versus optional checks and applicable coverage gates. No fixed test pyramid or BDD format; choose useful scenario representation.
 - **Scenario map:** Stable IDs, relevant criteria/risks, inputs/preconditions/action, expected observable outcomes, test levels/methods and retained/one-time intent; use compact grouped details for large plans.
+
 | Scenario / criterion or risk | Production boundary and expected outcome | Planned test action / suite / assertion | Actual evidence / result |
 |---|---|---|---|
 | S1 / AC-1 | Relevant behavior | Reuse, extend, create or one-time check | Not run until executed |
