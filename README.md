@@ -129,7 +129,7 @@ flowchart LR
 
 1. **Understand:** Determine the goal, task type, scope, and allowed actions.
 2. **Explore:** Inspect the ticket and relevant repo; check claims and proposed solutions against evidence.
-3. **Plan:** Present the proposed solution, impact, adaptive testing strategy and execution approach; stop for explicit developer approval before implementation. Revise the plan if feedback changes it.
+3. **Plan:** Present the proposed solution, impact, adaptive testing strategy with planned test-code changes and applicable project coverage strategy, and execution approach; stop for explicit developer approval before implementation. Revise the plan if feedback changes it.
 4. **Execute:** Work with one agent by default; [delegate](framework/core/agent-orchestration.md) only when it clearly helps.
 5. **Verify:** Check changes against the acceptance criteria; mark checks Passed, Failed, Blocked, Not run, or Not applicable.
 6. **Deliver:** Report what changed, what was actually verified, and the status of any PR, CI, or release actions.

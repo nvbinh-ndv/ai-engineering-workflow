@@ -49,12 +49,14 @@
 
 ## Adaptive testing and evidence plan
 
-- **Per affected repository/module:** Applicable policies, existing tests and coverage gaps, expected coverage thresholds/commands if defined, new/updated tests and regressions.
-- **Verification strategy:** Suitable levels/methods, actual boundaries and dependencies, integration/E2E inclusion or exclusion rationale, data/environment/permissions and required versus optional checks. No fixed test pyramid or BDD format; choose useful scenario representation.
+- **Per affected repository/module:** Applicable policies and sources, existing assertions and regression suites, coverage metric/scope/threshold and contributing suites if defined, baseline/report revision or unknown, uncovered paths and measurement/enforcement commands.
+- **Test implementation:** Changed production paths, scenario IDs, existing tests to reuse/extend and proposed new test locations, key assertions/fixtures and boundaries, retained vs one-time intent, responsible owner. Explain how tests address behavior and coverage gaps; plan baseline measurement and shortfall recovery if needed. No invented threshold or precise forecast.
+- **Verification strategy:** Suitable levels/methods, actual boundaries and dependencies, integration/E2E inclusion or exclusion rationale, data/environment/permissions, execution sequence, required versus optional checks and applicable coverage gates. No fixed test pyramid or BDD format; choose useful scenario representation.
 - **Scenario map:** Stable IDs, relevant criteria/risks, inputs/preconditions/action, expected observable outcomes, test levels/methods and retained/one-time intent; use compact grouped details for large plans.
-| Scenario / criterion or risk | Proposed check and expected outcome | Actual result / environment |
-|---|---|---|
-| AC-1 | Relevant test or review | Not run until executed |
+
+| Scenario / criterion or risk | Production boundary and expected outcome | Planned test action / suite / assertion | Actual evidence / result |
+|---|---|---|---|
+| S1 / AC-1 | Relevant behavior | Reuse, extend, create or one-time check | Not run until executed |
 
 **Approval checkpoint:** Present all material details in a reviewable format, ask for approval/feedback and end the turn without implementing. Revise and present a new version if requested; no repeat approval for routine choices within an approved plan. A read-only task can return findings without implementation approval.
 
@@ -62,6 +64,7 @@
 
 - **Overall result:** Done / Partly done / Blocked (at completion only).
 - **Verification:** Passed / Failed / Blocked / Not run / Not applicable for each significant check.
+- **Test implementation and coverage:** Actual tests versus plan, material deviations, each applicable gate's measured metric/scope/threshold, baseline if comparable, command/report, status and gaps.
 - **Delivery:** Local / PR / CI / release state, only if actually confirmed.
 - **Remaining blocker or approval:** State clearly, or `None`.
 
