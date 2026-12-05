@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Rename the shared review skill from `code-review` to `workflow-code-review` to preserve Claude’s bundled command. See the [Claude guide](claude-code.md) for migration, optional reviewer setup and runtime checks.
+- Rename the shared review skill from `code-review` to `workflow-code-review` to preserve Claude’s bundled command. Use the [shared setup and migration guide](manual-adoption.md#copy-the-workflow) for Codex, Claude and Gemini. Optional reviewer details and Claude runtime checks are in [Tool Compatibility](tool-compatibility.md#claude-code-runtime-notes).
 
 > Release packaging note: manual adoption uses three steps: copy `framework/` and `docs/` into `.ai-workflow/`, copy all skills into the selected provider directory, and add one provider entry file at the project root. The AI generates `.ai-workflow/project-profile.md` on first run.
 

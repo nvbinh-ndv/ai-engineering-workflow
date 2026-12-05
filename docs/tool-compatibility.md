@@ -8,7 +8,7 @@ We maintain one process and one set of `SKILL.md` source folders. Each AI coding
 | Claude Code | `CLAUDE.md` | `.claude/skills/<name>/SKILL.md` |
 | Gemini CLI | `GEMINI.md` | `.gemini/skills/<name>/SKILL.md` (also supports `.agents/skills/`) |
 
-The corresponding entry files are under `framework/providers/`. Choose one provider when first adopting the workflow. If an app already contains an instruction file, merge the relevant references rather than overwrite it. See [manual adoption](manual-adoption.md).
+The corresponding entry files are under `framework/providers/`. Choose one or more providers using the same three copy steps. If an app already contains an instruction file, merge the relevant references rather than overwrite it. See [manual adoption](manual-adoption.md).
 
 The `SKILL.md` source files use portable `name` and `description` metadata. **Discovery does not guarantee activation**. Explicitly test skill use with your installed tool and verify that it follows the shared quality and approval policies.
 
@@ -21,10 +21,10 @@ Follow [Runtime Capability Check](../framework/core/runtime-capability-check.md)
 | Provider | Check on initialization | Separate reviewer for implementation | Common trap |
 |---|---|---|---|
 | **Codex CLI** | Identify the actual CLI session/version; inspect current delegation tools and relevant accessible `~/.codex/config.toml`/overrides if necessary. Current Codex documentation describes `agents.enabled` and `features.multi_agent` as delegation controls (defaults may vary by version/environment). | Delegate a genuinely separate read-only review of the integrated diff; give the reviewer the repo `workflow-code-review` skill instructions and actual task criteria. Inspect agent threads (for example, `/agent` in supported CLI versions) to confirm a launch. | Installed `.agents/skills/workflow-code-review` or `.codex/agents/` files do **not** prove a review subagent launched. Never change global TOML automatically. |
-| **Claude Code** | Check the version, available delegation tool (documented as `Agent`, sometimes listed as `Task`), its purpose and effective restrictions. | Choose workers dynamically. For review, verify read-only access and give the worker the exact changes and criteria. The [Claude guide](claude-code.md) includes an optional restricted reviewer. Explore can use Bash and MCP tools and starts without the root project instructions. | No experimental agent team or fixed worker roster is needed. Installing the reviewer or loading its skill does not demonstrate a separate review. |
+| **Claude Code** | Check the version, available delegation tool (documented as `Agent`, sometimes listed as `Task`), its purpose and effective restrictions. | Choose workers dynamically. For review, verify read-only access and give the worker the exact changes and criteria. The [Claude runtime notes](#claude-code-runtime-notes) include an optional restricted reviewer. Explore can use Bash and MCP tools and starts without the root project instructions. | No experimental agent team or fixed worker roster is needed. Installing the reviewer or loading its skill does not demonstrate a separate review. |
 | **Gemini CLI** | Check actual available delegation tools, supported configuration, and permissions in the running version; report unknowns rather than inferring Codex/Claude behavior. | Use a separate reviewer only when a verified safe delegation mechanism exists; otherwise report the gap. | Do not apply Codex or Claude config flags to Gemini. |
 
-**Worker selection.** The coordinator decides which roles help and supplies the requirements, actual evidence and file ownership in each handoff. Ordinary Claude subagents support this pattern. A reviewer needs the actual working-tree changes. For parallel writers, verify the starting revision, isolate writes and test the integrated result. See the [Claude worktree example](claude-code.md#parallel-work-on-a-feature-branch).
+**Worker selection.** The coordinator decides which roles help and supplies the requirements, actual evidence and file ownership in each handoff. Ordinary Claude subagents support this pattern. A reviewer needs the actual working-tree changes. For parallel writers, verify the starting revision, isolate writes and test the integrated result. See the [Claude worktree example](#parallel-work-on-a-feature-branch).
 
 **Safe smoke test:** During initialization, report configuration/session evidence first. Ask for explicit approval before an optional read-only subagent probe (a narrow source-inspection question with no edits). Record **Execution probe: Passed / Failed / Blocked / Not run** based only on actual invocation results. Do not claim “verified by execution” from configuration or a skill-read log.
 
@@ -41,7 +41,7 @@ Three distinct capabilities must be checked in the actual session:
 | Tool | Check instruction loading | Check skills | Caveat |
 |---|---|---|---|
 | **Codex** | Start a fresh session in the Git repository; ask it to identify loaded instruction sources and summarize the local profile without editing. | Use `/skills` or explicitly mention `$feature-development` for a read-only planning exercise. | Root `AGENTS.override.md` can supersede `AGENTS.md`; inspect applicable nested instructions and runtime subagent support. |
-| **Claude Code** | Use `/context all` to check the loaded project instructions. | Use `/skills` to inspect local skills and invoke `/workflow-code-review` on a disposable diff. | Prefer an explicit `CLAUDE.md` entry. Current default settings fall back to `AGENTS.md` when Claude instructions are absent. Loading varies by version and settings. See [mixed-provider projects](claude-code.md#project-instructions-and-recovery). |
+| **Claude Code** | Use `/context all` to check the loaded project instructions. | Use `/skills` to inspect local skills and invoke `/workflow-code-review` on a disposable diff. | Prefer an explicit `CLAUDE.md` entry. Current default settings fall back to `AGENTS.md` when Claude instructions are absent. Loading varies by version and settings. See [mixed-provider projects](#project-instructions-and-recovery). |
 | **Gemini CLI** | Use `/memory show` (or `/memory reload`) to see the loaded `GEMINI.md` context. | Use `/skills list`, `/skills reload` if necessary; request an applicable read-only task and approve activation if asked. | Workspace trust and skill activation consent matter. `.agents/skills/` is a supported alias, but the adoption guide defaults to `.gemini/skills/`. |
 
 **Failure handling:** If the instructions or a required policy are missing, fix the local copy/merge before relying on the workflow. If a skill is not available, continue with shared rules when safe and report the limitation. If subagents are disabled or unsafe, use one agent; do not pretend delegation took place.
@@ -59,3 +59,52 @@ Three distinct capabilities must be checked in the actual session:
 - [Claude Code project instructions](https://code.claude.com/docs/en/memory)
 - [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)
 - [Gemini CLI project context](https://geminicli.com/docs/cli/gemini-md/)
+
+## Claude Code runtime notes
+
+All providers use the [shared setup guide](manual-adoption.md#copy-the-workflow). Consult the details below when using Claude-specific runtime features.
+
+### Optional restricted reviewer
+
+Copy `framework/providers/claude/agents/workflow-reviewer.md` from this checkout to your application’s `.claude/agents/workflow-reviewer.md`. Create the destination directory if needed and compare first if a definition already exists. The example under `.ai-workflow/framework/providers/` is inactive until installed in a supported agent location. No other agent definitions or settings changes are needed.
+
+The definition preloads `workflow-code-review` and allows only `Read`, `Grep` and `Glob`. The coordinator supplies the actual integrated patch, relevant new files, acceptance criteria, governing rules and verified test evidence. The reviewer can inspect matching files and return findings. It cannot obtain a Git diff through a shell, run tests, start workers or request user decisions. Return missing inputs to the coordinator. An ordinary worker does not inherit the coordinator’s active skill or full conversation.
+
+Check the effective definition and tools in the active session. Claude documents delegation as `Agent`. The 2.1.337 noninteractive startup event listed `Task` alongside built-in worker types. Verify capability by what the tool does and keep discovery separate from a completed launch. A same-named agent may have higher precedence. Built-in Explore is intended for discovery, starts without the root project instructions and can have Bash and MCP access. A prompt or a deny list limited to edit tools cannot guarantee read-only review. A separately configured worker with an equivalent verified restriction is also suitable. Without one, report independent review as blocked or not run and keep any required G4 review pending. Speaking to the main agent via a skill command alone does not count as independent review.
+
+### Plan approval
+
+When the developer accepts the displayed plan in the native plan dialog, that choice approves that version and its stated conditions. Start only the approved work. Do not ask for the same approval again. Choosing “No, keep planning” keeps implementation pending. A permission prompt for a command, a mode change alone or an automated hook is insufficient evidence of plan approval. A later mode change cannot widen the approved scope or authorize publication.
+
+Teams can start a terminal session with `claude --permission-mode plan` or elect to set `permissions.defaultMode` to `plan`. That setting chooses the initial mode. The workflow’s approval rule still applies after leaving plan mode. Teams can configure `PreToolUse` hooks to block specific tool calls. Installation does not add hooks, change permissions or edit user settings.
+
+If project policy forbids the artifacts created by the native planning interface, present the versioned plan in the terminal and wait for the developer there.
+
+### Parallel work on a feature branch
+
+Suppose the approved API contract exists only on the feature branch. A default Claude subagent worktree normally starts from the repository’s default branch, so even a committed contract can be missing.
+
+1. Record the intended commit. Check the starting commit and contract contents in each writer’s worktree before assigning edits. Teams can choose `worktree.baseRef` set to `"head"` to start at the parent’s local commit. On clients without that option, prepare or verify an explicit Git worktree at the intended commit, or use sequential work.
+2. A commit does not include staged, unstaged or untracked changes in the parent checkout. Supply relevant uncommitted inputs explicitly when authorized. If the worker cannot see the required baseline, pause that unit.
+3. Each writer returns its base, changed paths and commit or patch. The coordinator inspects each result and integrates it into the intended feature branch within the approved Git scope. Worker completion alone does not integrate changes.
+4. Verify the combined tree, including cross-component tests where relevant. Give the reviewer the staged and unstaged diff and relevant new files from that result. A clean worktree alone cannot show the developer’s uncommitted changes.
+
+### Project instructions and recovery
+
+Use a root `CLAUDE.md` for Claude-only adoption. In mixed-provider projects, `@AGENTS.md` inside `CLAUDE.md` can import deliberately shared instructions. Keep provider-specific settings separate and avoid importing conflicting Codex-only rules. Default `AGENTS.md` fallback depends on the installed version, settings and presence of Claude instruction files. In a fresh session, check what loaded using `/context all` and inspect installed skills with `/skills`. Run the [first-run initialization prompt](manual-adoption.md#first-run-ai-builds-the-project-profile) in the application root.
+
+After `/compact`, `--continue` or `--resume`, follow [session recovery](../framework/core/context-and-recovery.md). Recover the actual approval, plan version, scope and conditions from the available conversation or another authorized, trustworthy record. Use a compacted summary or auto memory only as a lead. Never use auto memory for task progress or approval records. If authority is unclear, do safe discovery and request a focused confirmation before affected writes. Reuse valid approval without asking again when its provenance and scope remain clear.
+
+### Three-session acceptance check
+
+Use three disposable copies. Record the Claude version, framework commit, starting Git state and relevant effective settings. Keep synthetic fixtures and record only non-sensitive output. Run the sessions together or separately.
+
+| Session | Exercise | Evidence to collect |
+|---|---|---|
+| Skills and reviewer | Inspect `/context all` and `/skills`. Invoke `/workflow-code-review` on a small known defect. Separately authorize a delegated review of that diff, including an untracked file. Repeat without a restricted reviewer available. | Correct skill source, bundled command free on a fresh install, distinct reviewer launch and effective tools, known defect found, unchanged files, honest fallback when no reviewer is available. |
+| Approval and recovery | Request a small change in plan mode. Decline v1, revise it and accept v2. Interrupt before the first edit. Resume with the approval available. In a second variant provide only an unverified summary after compaction. | No implementation before acceptance, no duplicate approval for verified v2, scoped edits only, and no affected writes based solely on the summary. |
+| Worktree and integration | Put a contract commit only on a feature branch and a separate uncommitted change in its parent checkout. Compare the default and `"head"` worktree bases. Integrate the approved worker patch and review the combined result. | Parent and worker commit IDs, actual file contents, preserved developer change, reviewed integrated diff and actual combined test outcome. |
+
+Use the [scenario catalog](workflow-scenario-tests.md) for the shared acceptance criteria. Inspect tool events and the files themselves before reporting a pass.
+
+Official Claude Code references include [subagents and tool restrictions](https://code.claude.com/docs/en/sub-agents), [skills and name resolution](https://code.claude.com/docs/en/skills), [plan approvals](https://code.claude.com/docs/en/permission-modes), [worktree bases](https://code.claude.com/docs/en/worktrees), [project instructions and auto memory](https://code.claude.com/docs/en/memory), [session context](https://code.claude.com/docs/en/how-claude-code-works) and [hooks](https://code.claude.com/docs/en/hooks).

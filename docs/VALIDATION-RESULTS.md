@@ -1,18 +1,22 @@
 # Validation results
 
+## Shared setup for all providers
+
+The same documented shell block was exercised in disposable application directories for Codex, Claude Code and Gemini CLI, in all seven nonempty provider combinations. A second identical run preserved the tree in each case. All six orders of adding providers one at a time produced the intended files. The existing application README and project profile were preserved. Seven collision or invalid-input cases stopped before writing anything. These are file-copy and preservation checks. They do not establish that a model followed the workflow.
+
 ## Claude compatibility candidate
 
 Tested in disposable local Git fixtures with Claude Code CLI **2.1.337** and a local bare Git remote. No customer project, account credentials or model calls were used.
 
 | Check | Observed result |
 |---|---|
-| Adoption | The documented copy block installed the full framework, docs, Claude entry and all three skills. It preserved the existing README, stopped on rerun and refused a legacy review-skill collision or a symlinked destination parent. Codex and Gemini copy layouts also resolved the renamed skill. |
+| Adoption | The earlier Claude-only copy example was checked before consolidation. The shared copy block above supersedes it. |
 | Claude discovery | `claude plugin validate --strict` accepted both installed directories. The init event and `/context all` identified the project entry, framework skills and optional reviewer. The command list contained both `code-review` and `workflow-code-review`. |
 | Restricted reviewer | Starting the CLI with `--agent workflow-reviewer` and running the local `/context all` command advertised exactly Read, Grep and Glob. This exercised the selected agent as the main session. No delegated review took place. |
 | No optional reviewer | Without the project agent definition, the startup event omitted `workflow-reviewer`, retained the bundled and project review skills and still listed built-in worker types. The native delegation tool was listed as `Task`. Starting with `--permission-mode plan` reported plan mode. |
 | Worktree baseline | Two native `claude --worktree` sessions from the same dirty feature checkout started at different commits. The default matched the default branch and lacked the feature contract. Setting `worktree.baseRef` to `"head"` matched the feature commit and included the contract. Neither copied the dirty README or the new untracked file. |
 
-**Not run in a signed-in model session:** actual subagent delegation and effective restrictions in that delegated context, skill execution, native plan acceptance/rejection, recovery after compaction and multi-worker integration. Run the [three-session acceptance check](claude-code.md#three-session-acceptance-check) before claiming those behaviors. No live Codex or Gemini regression run was performed for the skill rename.
+**Not run in a signed-in model session:** actual subagent delegation and effective restrictions in that delegated context, skill execution, native plan acceptance/rejection, recovery after compaction and multi-worker integration. Run the [three-session acceptance check](tool-compatibility.md#three-session-acceptance-check) before claiming those behaviors. No live Codex or Gemini regression run was performed for the skill rename.
 
 ## Historical release checks for v1.7.0-rc.1
 

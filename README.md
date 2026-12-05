@@ -28,87 +28,23 @@ The developer can still give a **short prompt or paste a Jira ticket**. They do 
 
 ## Quick start: add the workflow to your project
 
-Adoption currently uses three manual copy steps. An npm package is planned for the future. Clone or download this framework separately from your application.
+Use the same three copy steps for Codex, Claude Code and Gemini CLI. Clone or download this framework separately from your application. All destinations below are inside the application.
 
-### Set up Claude Code
+1. **Copy the shared workflow once.** Copy `framework/` and `docs/` into `.ai-workflow/`. Every provider uses this same copy and the same project profile.
+2. **Copy the skills.** Copy the three folders from `skills/` into the skills directory for each provider you use. Include each folder’s `SKILL.md` and `references/`.
+3. **Copy the project instructions.** From `framework/providers/<provider>/`, copy the entry file in your row to the application root. Merge existing instructions and preserve the application's README.
 
-The Claude setup guide is for developers. Claude loads the project instructions from the application’s root `CLAUDE.md`.
-
-1. **Install the workflow.** From the framework checkout, follow the [Claude copy commands](docs/claude-code.md#install-in-an-application) and set `TARGET` to your application. They copy `framework/` and `docs/` into `.ai-workflow/`, all three skills into `.claude/skills/`, and the Claude entry into the application root as `CLAUDE.md`. If the project already has instructions or a workflow installation, follow the migration notes in that section to preserve local changes.
-2. **Choose whether to install the [read-only reviewer](docs/claude-code.md#optional-restricted-reviewer).** Copy the supplied reviewer to `.claude/agents/workflow-reviewer.md` if you want that worker available for independent reviews. You can skip this for basic setup. Claude can still choose workers dynamically.
-3. **Start Claude in the application root.** Run `claude`, then `/context all` to check that the project `CLAUDE.md` loaded and `/skills` to find `feature-development`, `bug-investigation` and `workflow-code-review`. Send the [initialization prompt](#initialize-the-workflow) to create the project profile.
-
-The following three manual copy steps cover all supported providers. If you used the Claude copy commands, skip straight to [initialization](#initialize-the-workflow).
-
-### 1. Copy `framework/` and `docs/` into `.ai-workflow/`
-
-Create an `.ai-workflow/` directory in your application. Copy the **entire** `framework/` and `docs/` folders from this repository into it:
-
-```text
-my-application/
-└── .ai-workflow/
-    ├── framework/                # Shared process, templates, provider examples
-    │   ├── core/
-    │   ├── templates/
-    │   └── providers/
-    └── docs/                     # Adoption guide, examples, scenarios, reference docs
-```
-
-You do **not** need to copy templates individually or create a project profile yourself. On first use, the main agent creates `.ai-workflow/project-profile.md` from `.ai-workflow/framework/templates/project-profile.md` after inspecting the application. The templates in `framework/templates/` stay unchanged; they are not files to fill in per task. During later implementation, agents check whether durable project changes make the profile stale, and update only the affected entries when authorized—**not after every prompt**. See [Project Profile Maintenance](framework/core/project-profile-maintenance.md).
-
-### 2. Copy **all three** skills into your provider's skills directory
-
-Copy the **contents** of this repository's `skills/` folder (the `feature-development`, `bug-investigation`, and `workflow-code-review` directories):
-
-| AI tool | Destination in your application |
-|---|---|
-| **Codex** | `.agents/skills/` |
-| **Claude Code** | `.claude/skills/` |
-| **Gemini CLI** | `.gemini/skills/` |
-
-Each skill directory must retain its `SKILL.md` and any `references/` files. Installing all three does **not** activate them all; the agent should select a relevant skill for each task.
-
-### 3. Copy or merge **one** provider entry file into the application root
-
-| AI tool | Copy from this repository | Destination |
+| Provider | Skills directory in the application | Entry file to copy |
 |---|---|---|
-| **Codex** | `framework/providers/codex/AGENTS.md` | `AGENTS.md` |
-| **Claude Code** | `framework/providers/claude/CLAUDE.md` | `CLAUDE.md` |
-| **Gemini CLI** | `framework/providers/gemini/GEMINI.md` | `GEMINI.md` |
+| `codex` | `.agents/skills/` | `AGENTS.md` |
+| `claude` | `.claude/skills/` | `CLAUDE.md` |
+| `gemini` | `.gemini/skills/` | `GEMINI.md` |
 
-Choose the provider you use now. If the application **already has** its own instructions, skills, or `.ai-workflow/` files, **compare and merge — don't overwrite**. Preserve its existing README, coding conventions, architecture documentation, and local rules.
-
-**Example resulting layout (Codex):**
-
-```text
-my-application/
-├── README.md                        # Existing app README, preserved
-├── AGENTS.md                        # Provider entry file
-├── .ai-workflow/
-│   ├── framework/
-│   │   ├── core/
-│   │   ├── templates/
-│   │   └── providers/
-│   ├── docs/
-│   └── project-profile.md           # Generated by AI during first-run setup
-└── .agents/
-    └── skills/
-        ├── feature-development/
-        ├── bug-investigation/
-        └── workflow-code-review/
-```
+The [shared copy commands](docs/manual-adoption.md#copy-the-workflow) perform these steps for one or more providers. For example, a team using Codex and Claude selects `codex claude` in the same command. No extra reviewer, installer, global setting or fixed agent team is needed for basic setup.
 
 ### Initialize the workflow
 
-In a fresh coding-agent session at the application root, send this prompt:
-
-```text
-Initialize the AI Engineering Workflow for this repository.
-Inspect existing project documentation, source, and build/test configuration.
-Safely check this session's subagent capability without spawning agents or changing provider settings.
-Create or refresh .ai-workflow/project-profile.md using verified facts and source paths.
-Do not modify application code. Report only important missing decisions.
-```
+Open your chosen AI tool in the **application root** and send the [shared initialization prompt](docs/manual-adoption.md#first-run-ai-builds-the-project-profile). It creates or refreshes `.ai-workflow/project-profile.md` from the application itself. When adding another provider, keep that profile and verify the new tool discovers the instructions and skills.
 
 You can now use short requests such as:
 

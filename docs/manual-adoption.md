@@ -2,83 +2,80 @@
 
 A developer manually copies the shared material once, then lets their coding agent discover the application and generate its project profile. **Do not replace the application's existing README or instructions.**
 
-## Three steps to adopt the workflow
+## Copy the workflow
 
-### 1. Copy both `framework/` and `docs/` into `.ai-workflow/`
+Start in the **framework checkout**. The target is your **application directory**. The [provider table](tool-compatibility.md) lists each tool's entry file and skills directory. All three providers follow the same copy steps.
 
-In the application repository, create `.ai-workflow/` and copy the **entire directories** from this framework repository:
+1. Copy the complete `framework/` and `docs/` directories to `<application>/.ai-workflow/` once.
+2. Copy `feature-development/`, `bug-investigation/` and `workflow-code-review/` from `skills/` to each selected provider's skills directory. Keep their contents together.
+3. Copy the matching entry file from `framework/providers/<provider>/` to the application root, merging any existing project instructions. Keep the application README and the existing project profile.
 
-```text
-application/.ai-workflow/
-├── framework/
-│   ├── core/                  # Authoritative workflow, quality and approval rules
-│   ├── templates/             # AI-authored project profile, task brief, handoff templates
-│   └── providers/             # Original provider entry examples
-└── docs/                     # Reference documentation and scenario tests
-```
-
-The `docs/` directory is useful reference material: it includes developer interaction examples, skill guidance, and test scenarios. Not every document needs to be read for every task; use relevant sections only. The whole-directory copy preserves internal relative documentation links.
-
-**The developer does not manually create a project profile.** The main agent generates `.ai-workflow/project-profile.md` on first-run initialization, based on `.ai-workflow/framework/templates/project-profile.md` and project evidence. `framework/templates/` is a **read-only library** after copying: do not fill in template files. Task briefs and handoffs are handled in working context by default, even for substantial tasks; per-task files are **not** required.
-
-### 2. Copy the three skills to your selected provider's skill directory
-
-Copy the `feature-development/`, `bug-investigation/`, and `workflow-code-review/` directories **including** `SKILL.md` and `references/`:
-
-| Provider | Skill directory |
-|---|---|
-| Codex | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
-| Gemini CLI | `.gemini/skills/` (also supports `.agents/skills/` in supported versions) |
-
-Install all skills; only activate the relevant one. A skill is not a subagent and does not grant additional permissions.
-
-### 3. Copy or merge one provider entry file into your application root
-
-| Provider | Source in the framework repository | Destination in application |
-|---|---|---|
-| Codex | `framework/providers/codex/AGENTS.md` | `AGENTS.md` |
-| Claude Code | `framework/providers/claude/CLAUDE.md` | `CLAUDE.md` |
-| Gemini CLI | `framework/providers/gemini/GEMINI.md` | `GEMINI.md` |
-
-If the app already has an entry file, **merge its existing instructions and the shared workflow entry rules** rather than blindly overwriting. Preserve any more-specific module instructions. The app's source code and product documentation remain owned by the application.
-
-### Safe example: new Codex adoption (macOS/Linux)
-
-These commands run from the **framework repository**. They refuse to overwrite an existing framework/docs installation, named skills, or `AGENTS.md`. Set `TARGET` to your application directory.
+**To do those copies from the terminal**, run the following block in the framework checkout on macOS or Linux. Edit only the first line. Replace `../my-application` with the target path and list the providers your team uses, such as `claude`, `codex claude` or `codex claude gemini`. To add a provider later, run the same block for that provider. Identical destinations are reused. A conflicting destination stops the copy and is named for manual comparison.
 
 ```bash
-TARGET=../my-application
-test -d "$TARGET" || { echo 'Target application not found'; exit 1; }
+sh -s -- "../my-application" claude <<'COPY'
+set -eu
+app=$1
+shift
+stop() { printf '%s\n' "$*" >&2; exit 1; }
+[ -d "$app" ] && [ "$#" -gt 0 ] || stop "Choose an existing application and at least one provider."
+app=$(cd "$app" && pwd -P)
+[ "$app" != "$(pwd -P)" ] || stop "Choose your application as the target."
 
-# Step 1 — shared framework and reference docs
-if [ -e "$TARGET/.ai-workflow/framework" ] || [ -e "$TARGET/.ai-workflow/docs" ]; then
-  echo 'Existing .ai-workflow material found. Compare and merge manually.'
-else
-  mkdir -p "$TARGET/.ai-workflow"
-  cp -R framework docs "$TARGET/.ai-workflow/"
-fi
-
-# Step 2 — three skills
-mkdir -p "$TARGET/.agents/skills"
-for skill in skills/*; do
-  name="${skill##*/}"
-  if [ -e "$TARGET/.agents/skills/$name" ]; then
-    echo "Existing skill found: $name. Compare and merge manually."
-  else
-    cp -R "$skill" "$TARGET/.agents/skills/"
+parent() {
+  [ ! -L "$1" ] && { [ ! -e "$1" ] || [ -d "$1" ]; } || stop "Inspect $1 before copying."
+}
+item() {
+  src=$1
+  dst=$app/$2
+  [ -e "$src" ] || stop "Missing $src. Run this from the framework checkout."
+  [ ! -L "$dst" ] || stop "Inspect the symbolic link $dst."
+  if [ -e "$dst" ]; then
+    { [ -f "$src" ] && [ -f "$dst" ]; } || { [ -d "$src" ] && [ -d "$dst" ]; } || stop "Inspect the existing $dst."
+    diff -qr "$src" "$dst" >/dev/null || stop "Compare and merge $src with $dst."
+  elif [ "$phase" = copy ]; then
+    mkdir -p "$(dirname "$dst")"
+    cp -R "$src" "$dst"
   fi
-done
+}
 
-# Step 3 — one entry file
-if [ -e "$TARGET/AGENTS.md" ]; then
-  echo 'Existing AGENTS.md. Merge the shared entry instructions manually.'
-else
-  cp framework/providers/codex/AGENTS.md "$TARGET/AGENTS.md"
-fi
+# Check every selected destination before starting any copies.
+for phase in check copy; do
+  parent "$app/.ai-workflow"
+  item framework .ai-workflow/framework
+  item docs .ai-workflow/docs
+  for provider do
+    case "$provider" in
+      codex)  dir=.agents; entry=AGENTS.md ;;
+      claude) dir=.claude; entry=CLAUDE.md ;;
+      gemini) dir=.gemini; entry=GEMINI.md ;;
+      *) stop "Unknown provider $provider. Choose codex, claude or gemini." ;;
+    esac
+    parent "$app/$dir"
+    parent "$app/$dir/skills"
+    if [ -e "$app/$dir/skills/code-review" ] || [ -L "$app/$dir/skills/code-review" ]; then
+      stop "Review the existing $dir/skills/code-review using the migration note below."
+    fi
+    if [ "$provider" = claude ] && [ ! -e "$app/CLAUDE.md" ]; then
+      for file in .claude/CLAUDE.md CLAUDE.local.md .claude/AGENTS.md AGENTS.md; do
+        if [ -e "$app/$file" ] || [ -L "$app/$file" ]; then
+          if [ "$file" = AGENTS.md ] && [ ! -L "$app/$file" ] && cmp -s framework/providers/codex/AGENTS.md "$app/$file"; then continue; fi
+          stop "Review existing project instructions in $file before adding CLAUDE.md."
+        fi
+      done
+    fi
+    for skill in feature-development bug-investigation workflow-code-review; do
+      item "skills/$skill" "$dir/skills/$skill"
+    done
+    item "framework/providers/$provider/$entry" "$entry"
+  done
+done
+COPY
 ```
 
-For Claude Code or Gemini CLI, change only the skill destination and entry file as shown in the two tables. These commands **copy files only**; they do not initialize a project, activate skills, approve external actions, or change Git history.
+**Existing installations.** Compare any reported conflicting source and destination. Keep local decisions and merge the relevant framework updates. If you already have custom project instructions, including a Claude fallback to `AGENTS.md`, reconcile them before adding another entry. When both Codex and Gemini are installed, keep their workflow skills in sync. Gemini can prefer a skill of the same name under `.agents/skills/`.
+
+**Upgrading the review skill.** The former framework skill `code-review` is now `workflow-code-review` for every provider. Check who owns the old installed folder and preserve local customizations before retiring the old framework copy. A project skill named `code-review` can shadow Claude’s bundled command. Leave independently owned skills untouched.
 
 ## First run: AI builds the project profile
 
@@ -96,10 +93,6 @@ The main agent should:
 6. Ask only for missing material decisions that block the requested work; report nonblocking unknowns as such.
 
 If the request is investigation-only or review-only, do not silently create or update files. The first-run command above explicitly authorizes the local profile document change, not application code changes.
-
-### Adopting with Claude Code
-
-Follow the [Claude Code guide](claude-code.md) for copy commands, migration from the former review skill, the optional read-only reviewer and three disposable runtime checks. A single coordinator chooses workers per task. There is no fixed team to install.
 
 ## Everyday usage: short prompts, ticket-first
 
@@ -130,23 +123,7 @@ The framework Git repository is the canonical source for shared instructions and
 
 ### Update an existing application after a framework release
 
-Updating is a **reviewed sync**, not first-time installation. From a directory containing both repositories (adjust paths as needed):
-
-```bash
-SOURCE=./ai-engineering-workflow
-TARGET=./opportunity-lab
-
-# Protect existing work and compare before overwriting shared instructions.
-git -C "$TARGET" status --short
-diff -qr "$SOURCE/framework" "$TARGET/.ai-workflow/framework" || true
-diff -qr "$SOURCE/docs" "$TARGET/.ai-workflow/docs" || true
-diff -qr "$SOURCE/skills" "$TARGET/.agents/skills" || true
-diff -u "$SOURCE/framework/providers/codex/AGENTS.md" "$TARGET/AGENTS.md" || true
-```
-
-Review differences, then **copy or merge only shared instructions**. Preserve app-specific customizations and any nested instructions; never blindly replace an existing root `AGENTS.md`. **Do not overwrite `.ai-workflow/project-profile.md`**: the generated profile belongs to the application. Review the final application diff and refresh materially stale profile entries separately. Restart the coding-agent session to test whether the updated instructions are loaded.
-
-For Claude Code or Gemini CLI, use the appropriate provider entry and skills directory.
+Use the same three destinations listed under [Copy the workflow](#copy-the-workflow). Compare the shared `framework/` and `docs/` once, then compare the skills and root entry for each installed provider. Merge only the intended updates. Preserve `.ai-workflow/project-profile.md`, local rules, customized skills and developer edits. Review the application diff and start a fresh session to check discovery.
 
 ## Which AI workflow files belong in Git?
 
