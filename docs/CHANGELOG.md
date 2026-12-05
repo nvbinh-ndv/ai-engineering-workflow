@@ -1,3 +1,7 @@
+## Unreleased
+
+- Rename the shared review skill from `code-review` to `workflow-code-review` to preserve Claude’s bundled command. See the [Claude guide](claude-code.md) for migration, optional reviewer setup and runtime checks.
+
 > Release packaging note: manual adoption uses three steps: copy `framework/` and `docs/` into `.ai-workflow/`, copy all skills into the selected provider directory, and add one provider entry file at the project root. The AI generates `.ai-workflow/project-profile.md` on first run.
 
 # v1.7.0-rc.1 — Consolidated design and request validation

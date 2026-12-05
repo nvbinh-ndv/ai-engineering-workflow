@@ -23,7 +23,7 @@ The `docs/` directory is useful reference material: it includes developer intera
 
 ### 2. Copy the three skills to your selected provider's skill directory
 
-Copy the `feature-development/`, `bug-investigation/`, and `code-review/` directories **including** `SKILL.md` and `references/`:
+Copy the `feature-development/`, `bug-investigation/`, and `workflow-code-review/` directories **including** `SKILL.md` and `references/`:
 
 | Provider | Skill directory |
 |---|---|
@@ -97,13 +97,9 @@ The main agent should:
 
 If the request is investigation-only or review-only, do not silently create or update files. The first-run command above explicitly authorizes the local profile document change, not application code changes.
 
-### Claude Code: dynamic subagents without agent files
+### Adopting with Claude Code
 
-Claude Code's `Agent` tool supports **dynamically selected subagents** for exploration, frontend/backend implementation, independent review, and testing. The main agent chooses how many are useful based on the task, supplies the relevant shared skill and handoff instructions, coordinates safe file ownership or worktree isolation, and integrates their results. **Do not install a fixed set of `.claude/agents/` role files** for this workflow; the shared `.claude/skills/` and `CLAUDE.md` are sufficient instructions when the native delegation tool and permissions are available.
-
-For example, a large full-stack feature may use two parallel bounded implementation agents after its API contract and reviewable implementation plan are explicitly approved, then a separate read-only reviewer after integration. For small tasks, one main agent is enough. Claude's experimental agent teams and its separately documented scripted dynamic workflows are optional advanced mechanisms; neither is required for our normal orchestration.
-
-For independent review, ensure the selected worker's **actual tools are read-only**, rather than relying only on a prompt prohibition. Built-in Explore may suffice for static code review; otherwise report the limitation or use an explicitly authorized restricted reviewer. Avoid putting parallel writers in the same files and ensure a reviewer sees the actual working-tree changes, including uncommitted ones. Report actual delegation, permissions and missing review checks. Never automatically edit `~/.claude/settings.json`. See [Tool Compatibility](tool-compatibility.md).
+Follow the [Claude Code guide](claude-code.md) for copy commands, migration from the former review skill, the optional read-only reviewer and three disposable runtime checks. A single coordinator chooses workers per task. There is no fixed team to install.
 
 ## Everyday usage: short prompts, ticket-first
 

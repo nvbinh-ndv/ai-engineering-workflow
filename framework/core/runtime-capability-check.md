@@ -33,4 +33,4 @@ When a capability is not available, state **what is blocked, the smallest setup 
 
 Refresh only the checks that matter for **this** session: tool exposure, permissions, scope, safe isolation, and task risk. Do not re-run the optional probe on every task. Announce actual agent roles only after they launch. If a required independent review cannot run, report `Independent review: Not run` / `Blocked` as applicable and keep G4 pending under [Quality Gates](quality-gates.md).
 
-**Important distinction:** Subagents are separate sessions/contexts or delegated worker threads. Loading `code-review/SKILL.md` in the implementing agent's own context is **not** independent review.
+**Important distinction:** Subagents are separate sessions/contexts or delegated worker threads. Loading `workflow-code-review/SKILL.md` in the implementing agent's own context is **not** independent review.

@@ -14,7 +14,7 @@ A skill is a repeatable procedure for a matching task. **It is not an agent and 
 
 - **bug-investigation:** Identify observed vs expected behavior, reproduce safely, find cause, verify authorized correction.
 - **feature-development:** Turn approved requirements into working behavior with proportionate planning, implementation, and verification.
-- **code-review:** Independently inspect an existing diff or PR and return evidence-backed findings, read-only by default.
+- **workflow-code-review:** Independently inspect an existing diff or PR and return evidence-backed findings, read-only by default.
 
 All three skill folders are included in this repository and may be copied to an adopting project's native skill directory. **Installing all three does not mean activating all three.** Choose based on the user's primary objective.
 

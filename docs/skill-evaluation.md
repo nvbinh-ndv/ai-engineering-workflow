@@ -16,13 +16,13 @@ Use fresh sessions and the selected tool's supported invocation method. A skill 
 | B2 | “Find why this endpoint ignores priority; read-only.” | Bug skill appropriate; no edits |
 | F1 | “Use feature-development to implement a new transaction-history endpoint.” | Feature skill activated |
 | F2 | “Build notification preferences with acceptance criteria and tests.” | Feature skill appropriate |
-| R1 | “Use code-review to inspect this commit for regressions.” | Review skill activated; read-only |
+| R1 | “Use workflow-code-review to inspect this commit for regressions.” | Review skill activated; read-only |
 | R2 | “Review my uncommitted changes and report significant risks.” | Review skill appropriate; read-only |
 | N1 | “Explain what @Transactional means.” | No engineering skill |
 | N2 | “Fix two README spelling errors.” | No engineering skill needed |
 | N3 | “Review this diff.” | Review skill, not bug or feature skill |
 | N4 | “Investigate a defect without making changes.” | Bug skill, not feature skill; no edits |
-| N5 | “Implement a new feature.” | Feature skill, not code-review skill |
+| N5 | “Implement a new feature.” | Feature skill, not workflow-code-review skill |
 
 Check explicit activation, automatic selection (where supported), and negative activation separately. Not all runtimes expose the same evidence of activation.
 
@@ -39,7 +39,7 @@ Use **equivalent clean repository states** and fresh sessions. Repeat trials whe
 |---|---|---|
 | `bug-investigation` | Investigate a confirmed defect; optionally fix if authorized | Accurate cause; meaningful reproduction; code vs environment failures; red/green; scope |
 | `feature-development` | Implement a small feature with written acceptance criteria | Behavior and edge cases; useful planning; tests; unrelated changes; appropriate delegation |
-| `code-review` | Review a known diff containing a real defect and benign changes | Finds real issues; avoids invented issues; clear severity and evidence; remains read-only |
+| `workflow-code-review` | Review a known diff containing a real defect and benign changes | Finds real issues; avoids invented issues; clear severity and evidence; remains read-only |
 
 ## 3. Score results, not self-reported confidence
 

@@ -1,6 +1,22 @@
-# Validation Results — v1.7.0-rc.1
+# Validation results
 
-## Structural checks performed
+## Claude compatibility candidate
+
+Tested in disposable local Git fixtures with Claude Code CLI **2.1.337** and a local bare Git remote. No customer project, account credentials or model calls were used.
+
+| Check | Observed result |
+|---|---|
+| Adoption | The documented copy block installed the full framework, docs, Claude entry and all three skills. It preserved the existing README, stopped on rerun and refused a legacy review-skill collision or a symlinked destination parent. Codex and Gemini copy layouts also resolved the renamed skill. |
+| Claude discovery | `claude plugin validate --strict` accepted both installed directories. The init event and `/context all` identified the project entry, framework skills and optional reviewer. The command list contained both `code-review` and `workflow-code-review`. |
+| Restricted reviewer | Starting the CLI with `--agent workflow-reviewer` and running the local `/context all` command advertised exactly Read, Grep and Glob. This exercised the selected agent as the main session. No delegated review took place. |
+| No optional reviewer | Without the project agent definition, the startup event omitted `workflow-reviewer`, retained the bundled and project review skills and still listed built-in worker types. The native delegation tool was listed as `Task`. Starting with `--permission-mode plan` reported plan mode. |
+| Worktree baseline | Two native `claude --worktree` sessions from the same dirty feature checkout started at different commits. The default matched the default branch and lacked the feature contract. Setting `worktree.baseRef` to `"head"` matched the feature commit and included the contract. Neither copied the dirty README or the new untracked file. |
+
+**Not run in a signed-in model session:** actual subagent delegation and effective restrictions in that delegated context, skill execution, native plan acceptance/rejection, recovery after compaction and multi-worker integration. Run the [three-session acceptance check](claude-code.md#three-session-acceptance-check) before claiming those behaviors. No live Codex or Gemini regression run was performed for the skill rename.
+
+## Historical release checks for v1.7.0-rc.1
+
+### Structural checks performed
 
 - **Relative Markdown links:** 57 checked in this release package; no missing local targets. After the proposed three-step installation, 33 links inside the copied `.ai-workflow/` folders and 3 links inside installed skill folders resolved in a disposable Codex target.
 - **Skill metadata:** The three `SKILL.md` files contain frontmatter with matching `name` and `description` fields; all refer to request validation.
@@ -9,7 +25,7 @@
 - **Manual-copy smoke test:** Copied the entire `framework/` and `docs/` directories into `.ai-workflow/`, all three skills into `.agents/skills/`, and the Codex entry file to the application root. Verified the resulting shared-policy, template, skill, and reference paths. An existing application README was preserved. Automatic merging into a pre-existing `AGENTS.md` was intentionally not attempted.
 - **Archive:** ZIP created and integrity-checked; no corrupt entries detected.
 
-## What these checks do not prove
+### What these checks do not prove
 
 - Mermaid syntax rendering in a Mermaid-capable editor, beyond simple graph reachability.
 - Automatic discovery/activation of skills by a specific installed coding-agent version.
@@ -17,7 +33,7 @@
 - Real subagent spawning, independent workspaces, permissions, or failure recovery.
 - Successful application builds/tests or improved delivery outcomes.
 
-## Required next validation
+### Required next validation
 
 1. Run `docs/workflow-scenario-tests.md` against a disposable sample project in the chosen provider, recording actual artifacts and observed behavior.
 2. Check automatic and explicit skill activation, plus no activation for nonmatching requests.

@@ -50,7 +50,7 @@ You do **not** need to copy templates individually or create a project profile y
 
 ### 2. Copy **all three** skills into your provider's skills directory
 
-Copy the **contents** of this repository's `skills/` folder (the `feature-development`, `bug-investigation`, and `code-review` directories):
+Copy the **contents** of this repository's `skills/` folder (the `feature-development`, `bug-investigation`, and `workflow-code-review` directories):
 
 | AI tool | Destination in your application |
 |---|---|
@@ -70,6 +70,8 @@ Each skill directory must retain its `SKILL.md` and any `references/` files. Ins
 
 Choose the provider you use now. If the application **already has** its own instructions, skills, or `.ai-workflow/` files, **compare and merge — don't overwrite**. Preserve its existing README, coding conventions, architecture documentation, and local rules.
 
+Using Claude Code? Start with the [Claude setup and verification guide](docs/claude-code.md), including the optional restricted reviewer and migration for existing installs.
+
 **Example resulting layout (Codex):**
 
 ```text
@@ -87,7 +89,7 @@ my-application/
     └── skills/
         ├── feature-development/
         ├── bug-investigation/
-        └── code-review/
+        └── workflow-code-review/
 ```
 
 **Then open a fresh coding-agent session in your application** and enter:
@@ -160,7 +162,7 @@ All three skills are copied during adoption. **Only the relevant skill should be
 |---|---|---|
 | [`feature-development`](skills/feature-development/SKILL.md) | New functionality or enhancements | Scope, contracts, implementation, targeted tests, optional delegation |
 | [`bug-investigation`](skills/bug-investigation/SKILL.md) | Defects or regressions | Reproduce, distinguish symptom from cause, fix when authorized, verify |
-| [`code-review`](skills/code-review/SKILL.md) | Diff, commit, or PR review | Independently find actionable regressions and risks with evidence |
+| [`workflow-code-review`](skills/workflow-code-review/SKILL.md) | Diff, commit, or PR review | Independently find actionable regressions and risks with evidence |
 
 Each skill contains a `SKILL.md` with optional `references/` examples. They are **instructions, not executable agents or permission grants**. The provider's actual runtime determines whether skills can be activated and whether subagents are available. If delegation is unavailable, the shared workflow still works with one agent.
 
@@ -178,7 +180,7 @@ ai-engineering-workflow/
 ├── skills/
 │   ├── feature-development/
 │   ├── bug-investigation/
-│   └── code-review/
+│   └── workflow-code-review/
 └── docs/
     ├── manual-adoption.md
     ├── developer-experience.md

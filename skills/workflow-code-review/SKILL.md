@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: workflow-code-review
 description: Independently inspect an existing diff, commit, branch, or pull request for actionable defects, regressions, and risk with supporting evidence. Read-only by default; not for implementation or standalone bug diagnosis.
 ---
 
