@@ -36,6 +36,8 @@ There is no fixed number of agents. Spawning a subagent does **not** automatical
 
 **Progress visibility:** Before implementation, publish the [communication standard's](communication-standard.md#required-visibility-checkpoints-for-substantial-work) strategy checkpoint: mode, reason, planned responsibilities/dependencies and review decision. On actual launch and handoff, report the agent's identity, role, state and outcome; explain meaningful plan changes, blockers and coordinator verification. A skill read is not a launch, a handoff is not Verified, and a planned count is not an actual count. State actual counts and responsibilities at delivery, including cancelled/failed agents; count unique launched subagents, not invocations or skills.
 
+Use [Context Engineering and Session Recovery](context-and-recovery.md) for scoped handoff context without dropping material rules. The main agent owns the optional checkpoint; workers return handoffs rather than competing checkpoint edits. Reconcile actual worker state and ownership after interruption/compaction before relaunching or treating dependencies as Verified.
+
 ## 3. Plan and track delegated tasks
 
 For work worth delegating, create a small **dependency graph**: a list of tasks showing which must finish before another can begin. Each task needs:

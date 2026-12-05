@@ -17,6 +17,7 @@
 ## Dependencies and workspace
 
 - **Dependencies:** IDs and evidence that prerequisites are Verified before this task is Ready.
+- **Relevant source revision and continuity:** Identify workspace/HEAD and relevant local changes or artifact version. Pass only task-relevant context and accessible evidence; do not assume inherited history or permissions. If resuming, confirm live ownership and prior task state with the coordinator.
 - **Owned files/modules and write boundaries:**
 - **Shared contract owner and change procedure:** Stop and notify coordinator on proposed material change.
 - **Isolation:** Verified separate worktree/checkout or safely nonoverlapping/sequential edits; do not assume isolation.
