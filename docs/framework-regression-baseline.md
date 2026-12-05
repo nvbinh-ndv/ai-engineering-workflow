@@ -12,7 +12,7 @@ Use the [scenario catalog](workflow-scenario-tests.md) in disposable fixtures. P
 |---|---|---|
 | R01 Small edit | U01, U15 | Brief approved plan; no unnecessary records/workers |
 | R02 Ambiguous request | U03, U04 | Investigate before approval; no invented ticket |
-| R03 Revision / approval | U56–U63 | Exact approval and material changes; no pre-approval writes |
+| R03 Revision / approval | U56–U63 | Exact approval and material changes; no pre-approval implementation writes |
 | R04 High-risk feature | U25, U26, U71–U78 | Readable plan, criteria, tests and review |
 | R05 Required test fails | U13, U18, U52–U55, U64–U70 | Final-revision evidence, pending required checks, no weaker gates |
 | R06 Delegation | U10–U12, U51 | Scope, dependencies and ownership; safe fallback |
