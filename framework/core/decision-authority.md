@@ -34,6 +34,8 @@ Approval must refer unambiguously to the presented plan/version and scope. Clear
 
 Once approved, routine implementation choices, focused additional tests and in-scope corrections may proceed without repeat approval. Pause affected work (including delegated work) for material changes to approved behavior, contracts, architecture, dependencies, cost, verification commitments, safety, or scope; present the revised plan and impact, obtain explicit approval of its new version before affected implementation. Independent already-approved work may continue safely without bypassing that boundary. Level C actions and enforced permission checks remain separate; plan approval cannot waive them. Do not silently adopt a less protective testing strategy.
 
+On interruption or compaction, follow [Context Engineering and Session Recovery](context-and-recovery.md#4-resume-safely). A checkpoint or self-authored approval flag is not authorization; recover the actual presented version and approval provenance, revalidate current scope and permissions, and apply G2 if they cannot be established.
+
 ## 4. Default action matrix (adapt in the project profile)
 
 | Action | Default without additional project-specific approval | Why |
@@ -49,6 +51,7 @@ Once approved, routine implementation choices, focused additional tests and in-s
 | Start parallel writing subagents | Only when supported, useful, authorized, and safely isolated or non-overlapping | Prevent conflicting edits and unsafe shared state |
 | Prepare an optional engineering review document | Only on explicit request or acceptance of the post-implementation offer; inline or an authorized local location, within confidentiality policy | Content preparation does not authorize external publication or repository edits |
 | Host, upload, publish or share a review document externally, or change its audience/access | Level C: explicit authorization for the destination, action and intended access, with project policy and enforced permissions | Document generation consent alone does not authorize data transfer or sharing |
+| Save a local recovery checkpoint | Only when scratch/plan-artifact writes are authorized, verified ignored/untracked, safe and in scope; existing project-owned records follow separate document authority; read-only remains read-only | Optional continuity record, not implementation approval or permission to alter Git rules |
 | Stage or commit local files | Follow the task and Git policy; preserve the user's staged changes | Git state is user work, not disposable agent state |
 | Push, create/update a remote PR, merge, tag, release, or deploy | Level C: explicit authorization for the particular operation and enforced project protections | Remote or shared effects; each operation is a separate boundary |
 | Delete branches, files, databases, or other resources | Require explicit authorization when destructive or outside routine approved cleanup; prefer reversible actions | Avoid irreversible loss |

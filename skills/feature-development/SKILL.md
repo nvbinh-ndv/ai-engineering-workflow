@@ -23,6 +23,8 @@ Do not use for investigation-only defects, independent review of existing change
 
 **One workflow owner:** The *main agent* owns final integration, G4 verification, and delivery. This skill supplies feature-specific steps; it is not a second workflow, an autonomous agent, or a permission grant. If you are a **subagent**, do only your delegated task and return evidence to the coordinator; do not launch other agents or expand the shared contract unless explicitly authorized.
 
+For substantial or resumed work, apply `.ai-workflow/framework/core/context-and-recovery.md`: use authorized checkpoints only when helpful, recover approval and live state before affected edits, and reconcile prior evidence. Keep small tasks in working context.
+
 ## 1. Define intended behavior (Understand / G1)
 
 - Analyze the goal, affected users/system, expected user-visible behavior, business rules, meaningful edge cases, acceptance criteria, and important non-goals. Explain these in the developer-readable Requirement Analysis under the shared request-validation policy; do not just restate the ticket.

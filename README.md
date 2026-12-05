@@ -150,6 +150,8 @@ The workflow can loop back to planning or execution when tests fail or new evide
 
 See [Request Validation](framework/core/request-validation.md) and [Developer Experience](docs/developer-experience.md).
 
+For substantial or interrupted work, [Context Engineering and Session Recovery](framework/core/context-and-recovery.md) preserves approved intent, dependency state and actual evidence across sessions. An optional authorized checkpoint can support recovery; ordinary prompts still create no task files. Saved status never replaces approval or live verification.
+
 ## Three focused Agent Skills
 
 All three skills are copied during adoption. **Only the relevant skill should be used for a task.**
