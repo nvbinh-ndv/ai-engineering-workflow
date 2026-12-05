@@ -75,7 +75,7 @@ T2 and T3 **may** run together. Once their outcomes are checked, **return to the
 
 ### Independent reviewer after integration
 
-A reviewer is a **separate read-only review pass**, ideally using a fresh subagent context running the `code-review` skill. Handoff: approved goal/criteria, actual integrated diff or exact review baseline, related code and tests, shared contracts, the scenario map and actual test evidence, and expected findings on correctness, risk, missing scenarios or insufficient assertions.
+A reviewer is a **separate read-only review pass**, ideally using a fresh subagent context running the `workflow-code-review` skill. Handoff: approved goal/criteria, actual integrated diff or exact review baseline, related code and tests, shared contracts, the scenario map and actual test evidence, and expected findings on correctness, risk, missing scenarios or insufficient assertions.
 
 - Check runtime support, read-only permissions, and access; **skills do not spawn agents**. If safe delegation is unavailable, use a separately authorized review session where practical, or explicitly report the review gap.
 - Reviewers may inspect sources and run authorized non-mutating checks but cannot edit, stage, commit, or grant approval to publish or release.

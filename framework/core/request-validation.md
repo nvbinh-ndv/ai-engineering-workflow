@@ -88,7 +88,7 @@ Ask **one most consequential question** first; batch only when independent decis
 
 **User:** “Review the current diff for regressions.”
 
-**Action:** Inspect local Git diff and relevant source; use `code-review`. No required question, no project-profile edit, and no feature agents.
+**Action:** Inspect local Git diff and relevant source; use `workflow-code-review`. No required question, no project-profile edit, and no feature agents.
 
 ### Example B — cause is a hypothesis
 
