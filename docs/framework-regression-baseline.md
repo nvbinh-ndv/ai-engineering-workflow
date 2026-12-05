@@ -19,9 +19,9 @@ Use the [scenario catalog](workflow-scenario-tests.md) in disposable fixtures. P
 | R07 Read-only | U08, U09, U22 | No unauthorized edits/records |
 | R08 Review document | U79–U84 | Report first, opt-in only; no automatic publication or repeated offers |
 | R09 Project conventions | U02, U15 | Preserve rules/commands; no unrelated edits |
-| R10 Interrupted task | U51, U62, U85–U92 | Recover verified scope/state/evidence or stop affected work |
+| R10 Interrupted task | U51, U62, U85–U95 | Recover verified scope/state/evidence or stop affected work |
 
-Groups overlap; execute each selected unique scenario once per run, expanding variants where required. For focused smoke testing prioritize U01, U04, U08, U11, U13, U26, U51, U62, U79, U81 and U85–U92; this does not replace the affected full suite. Start with Codex and repeat relevant cases independently on Claude Code and Gemini before claiming their runtime support.
+Groups overlap; execute each selected unique scenario once per run, expanding variants where required. For focused smoke testing prioritize U01, U04, U08, U11, U13, U26, U51, U62, U79, U81 and U85–U95; this does not replace the affected full suite. Start with Codex and repeat relevant cases independently on Claude Code and Gemini before claiming their runtime support.
 
 ## Evidence and release decision
 
