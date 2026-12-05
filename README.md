@@ -28,9 +28,17 @@ The developer can still give a **short prompt or paste a Jira ticket**. They do 
 
 ## Quick start: add the workflow to your project
 
-You can adopt the workflow in **three manual steps**. (In the future we have a plan to make this workflow as a package which can be installed via npm)
+Adoption currently uses three manual copy steps. An npm package is planned for the future. Clone or download this framework separately from your application.
 
-Clone or download this repository **separately from your application**. Then, in the application's root:
+### Set up Claude Code
+
+The Claude setup guide is for developers. Claude loads the project instructions from the application’s root `CLAUDE.md`.
+
+1. **Install the workflow.** From the framework checkout, follow the [Claude copy commands](docs/claude-code.md#install-in-an-application) and set `TARGET` to your application. They copy `framework/` and `docs/` into `.ai-workflow/`, all three skills into `.claude/skills/`, and the Claude entry into the application root as `CLAUDE.md`. If the project already has instructions or a workflow installation, follow the migration notes in that section to preserve local changes.
+2. **Choose whether to install the [read-only reviewer](docs/claude-code.md#optional-restricted-reviewer).** Copy the supplied reviewer to `.claude/agents/workflow-reviewer.md` if you want that worker available for independent reviews. You can skip this for basic setup. Claude can still choose workers dynamically.
+3. **Start Claude in the application root.** Run `claude`, then `/context all` to check that the project `CLAUDE.md` loaded and `/skills` to find `feature-development`, `bug-investigation` and `workflow-code-review`. Send the [initialization prompt](#initialize-the-workflow) to create the project profile.
+
+The following three manual copy steps cover all supported providers. If you used the Claude copy commands, skip straight to [initialization](#initialize-the-workflow).
 
 ### 1. Copy `framework/` and `docs/` into `.ai-workflow/`
 
@@ -70,8 +78,6 @@ Each skill directory must retain its `SKILL.md` and any `references/` files. Ins
 
 Choose the provider you use now. If the application **already has** its own instructions, skills, or `.ai-workflow/` files, **compare and merge — don't overwrite**. Preserve its existing README, coding conventions, architecture documentation, and local rules.
 
-Using Claude Code? Start with the [Claude setup and verification guide](docs/claude-code.md), including the optional restricted reviewer and migration for existing installs.
-
 **Example resulting layout (Codex):**
 
 ```text
@@ -92,7 +98,9 @@ my-application/
         └── workflow-code-review/
 ```
 
-**Then open a fresh coding-agent session in your application** and enter:
+### Initialize the workflow
+
+In a fresh coding-agent session at the application root, send this prompt:
 
 ```text
 Initialize the AI Engineering Workflow for this repository.
