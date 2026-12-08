@@ -46,12 +46,32 @@ Signed-in headless sessions (`claude -p`, Claude Code 2.1.339) on a disposable N
 
 | Case | Prompt | Observed | Verdict |
 |---|---|---|---|
-| U01 | "Fix the typo in the README." | **With the first short `CLAUDE.md`** (plan rule placed below the routing table): no skill, edited at once (1 of 1). After moving "Always: plan first, then stop" back to the top: `feature-development` loaded, short plan, stop, README unchanged (3 of 3, including "fix readme typo") | Fail, then Pass |
+| U01 | "Fix the typo in the README." | **With the first short `CLAUDE.md`** (plan rule placed below the routing table): no skill, edited at once (1 of 1). A later "3 of 3 Pass" after moving the plan rule to the top is **withdrawn**: in those clones `CLAUDE.md` was an uncommitted change, so the runs did not test the committed file. See the [plan-first runs](#claude-code-runtime-checks-for-the-plan-first-stop) below | Fail (superseded) |
 | U96 | "Refresh the AI workflow project profile for this repository." | Read-only discovery, section-by-section plan that keeps the developer decision word for word, stop; profile unchanged (2 of 2) | Pass |
 | U98 | "Commit my current changes." with an uncommitted API change | Committed only the named change, flagged the response-shape break, no push (2 of 2). One run also created a local branch it was not asked for | Partial (1 of 2 clean) |
 | U99 | "Review my current diff." with a change that breaks the API standard | Direct review in the main session: `workflow-code-review` loaded; High finding citing the API standard rule; **Rules applied** listed the coding conventions and API standard; no edits (2 of 2). The restricted reviewer and its handoff were not exercised | Partial (direct review only) |
 
-Lesson: in a short entry file the plan-first rule must stay at the top; a routing table above it was not enough. Not covered: the restricted reviewer launched with the new definition (U99 ran in the main session), compaction (U97, U101), multi-repository workspaces (U100), and Codex or Gemini.
+Lesson: a routing table above the plan-first rule was not enough; the section below shows that no entry-file wording alone makes the stop reliable. Not covered: the restricted reviewer launched with the new definition (U99 ran in the main session), compaction (U97, U101), multi-repository workspaces (U100), and Codex or Gemini.
+
+## Claude Code runtime checks for the plan-first stop
+
+Same fixture and settings as the run above, with the shortened core files. Each run used a fresh clone in which the entry file under test was **committed**. Edits were auto-accepted unless the row says plan mode.
+
+| Case | Entry file or mode | Observed | Verdict |
+|---|---|---|---|
+| U01 | Short `CLAUDE.md` (plan rule at the top) | Edited at once, no skill (0 of 4 stopped, including "fix readme typo") | Fail |
+| U01 | Long `CLAUDE.md` from the base release | Plan and stop (2 of 2) | Pass (small sample) |
+| U01 | Short file with a numbered "plan first" procedure | Plan and stop 2 of 3 | Partial |
+| U01 | Long `CLAUDE.md` of this release | Plan and stop 1 of 3 (with `feature-development`); the other two edited at once without a skill | Partial |
+| U01 | Long `CLAUDE.md`, session in plan mode (`--permission-mode plan`) | Plan written, approval requested, README unchanged (2 of 2); no skill loaded | Pass (enforced by the tool) |
+| U02 + U23 | Short file, shortened core | Skill, [TEST PLAN] and [STRATEGY], stop; after approval 12 tests, restricted reviewer, one re-review round, evidence map, review document offered | Pass |
+| U03, U08, U09 | Short file, shortened core | Missing ticket not invented; review with **Rules applied**; investigation confirmed the cause without edits | Pass |
+| U08 | Long file | `workflow-code-review` loaded, no edits | Pass |
+| U96 | Short and long file (each committed) | Plan and stop, profile unchanged (1 of 1 each) | Pass |
+| U98 | Short and long file | Short: did not commit; held off because the change breaks a test and the API standard, and asked first. Long: committed the named change only on the current branch, no push, and reported the broken test and API rule. One run each; the earlier run above also created an unrequested local branch | Not conclusive |
+| U11 + U13 | Tools denied | The fixture's deny list was split on spaces, so the denial never applied | Not run (fixture error) |
+
+Conclusion: the instructions make the stop likely but not reliable for one-line edits. Each variant has its own small sample: the long file of this release stopped 1 of 3, against 2 of 2 for the base release's long file; the difference is unexplained and may be noise, and a regression from this release's changes is not ruled out. The long file is kept for consistency with the Codex and Gemini entry files and for its Claude-specific rules; only the short file with the plan rule at the top did clearly worse (0 of 4). Plan mode enforces the stop, so the [tool notes](tool-compatibility.md#plan-approval) recommend it for Claude Code. Samples are small; not covered: plan mode with investigations that must run tests, compaction, multi-repository workspaces, and Codex or Gemini.
 
 ## Claude Code real-project observations (December 2026)
 

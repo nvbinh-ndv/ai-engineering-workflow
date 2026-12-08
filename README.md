@@ -40,7 +40,7 @@ Use the same three copy steps for Codex, Claude Code and Gemini CLI. Clone or do
 | `claude` | `.claude/skills/` | `CLAUDE.md` | `.claude/agents/workflow-reviewer.md` |
 | `gemini` | `.gemini/skills/` | `GEMINI.md` | None |
 
-The [shared copy commands](docs/manual-adoption.md#copy-the-workflow) perform these steps for one or more providers. For example, a team using Codex and Claude selects `codex claude` in the same command. For `claude` the command also installs the reviewer. No installer, global setting or fixed agent team is needed. To update an existing installation, compare first; the command stops on any conflicting file instead of overwriting it.
+The [shared copy commands](docs/manual-adoption.md#copy-the-workflow) perform these steps for one or more providers. For example, a team using Codex and Claude selects `codex claude` in the same command. For `claude` the command also installs the reviewer. No installer, global setting or fixed agent team is needed. Claude Code teams should also consider starting in plan mode, which enforces the plan-first stop that instructions alone cannot guarantee ([Tool Compatibility](docs/tool-compatibility.md#plan-approval)). To update an existing installation, compare first; the command stops on any conflicting file instead of overwriting it.
 
 ### Initialize the workflow
 

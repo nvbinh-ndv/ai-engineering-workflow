@@ -86,7 +86,7 @@ The [shared copy block](manual-adoption.md#copy-the-workflow) installs `framewor
 
 The definition preloads `workflow-code-review` and allows only `Read`, `Grep` and `Glob`. The coordinator supplies the actual integrated patch, relevant new files, acceptance criteria, governing rules and verified test evidence. The reviewer can inspect matching files and return findings. It cannot obtain a Git diff through a shell, run tests, start workers or request user decisions. Return missing inputs to the coordinator. An ordinary worker does not inherit the coordinator’s active skill or full conversation.
 
-Because the reviewer has no shell, the coordinator writes the diff to a file it can read (one per repository, and one per unversioned instruction file against a backup taken before editing) and passes the paths, together with the rule files from the profile's *Rule files by change type*. The reviewer applies every matching row and returns **Rules applied**.
+Because the reviewer has no shell, the coordinator passes diff files and the matching rule files, as defined in [agent orchestration](../framework/core/agent-orchestration.md#independent-reviewer-after-integration).
 
 A running session keeps the agent definitions it loaded at startup. After editing `.claude/agents/workflow-reviewer.md`, start a new session before relying on the new text, and do not claim a review exercised it.
 
@@ -96,7 +96,15 @@ Check the effective definition and tools in the active session. Claude documents
 
 When the developer accepts the displayed plan in the native plan dialog, that choice approves that version and its stated conditions. Start only the approved work. Do not ask for the same approval again. Choosing “No, keep planning” keeps implementation pending. A permission prompt for a command, a mode change alone or an automated hook is insufficient evidence of plan approval. A later mode change cannot widen the approved scope or authorize publication.
 
-Teams can start a terminal session with `claude --permission-mode plan` or elect to set `permissions.defaultMode` to `plan`. That setting chooses the initial mode. The workflow’s approval rule still applies after leaving plan mode. Teams can configure `PreToolUse` hooks to block specific tool calls. Installation does not add hooks, change permissions or edit user settings.
+**Enforce plan-first with plan mode (recommended for Claude Code).** Instructions alone do not reliably stop a very small edit: in headless runs Claude sometimes fixed a one-line typo without a plan with every entry-file version of this release, while plan mode stopped it in 2 of 2 headless runs (an interactive session was not tested) ([validation results](VALIDATION-RESULTS.md#claude-code-runtime-checks-for-the-plan-first-stop)). Start with `claude --permission-mode plan` or switch modes with Shift+Tab (per the Claude Code docs), or set `"permissions": { "defaultMode": "plan" }` in the project's `.claude/settings.json`. That setting chooses the initial mode only; the workflow’s approval rule still applies after leaving plan mode. Known limits:
+
+- Plan mode allows only read-only tools. An investigation that must run tests, or a named action such as “commit this,” needs the developer to leave plan mode first.
+- It guards the first plan only. After approval the session leaves plan mode; later scope changes and re-plans rely on the instructions.
+- It does not make Claude load a skill; skill routing still relies on the entry file.
+- The native plan file is saved outside the repository (`~/.claude/plans/` in the runs above); the dialog shows it to the developer.
+- In headless `claude -p` runs the approval dialog is not available, so Claude stops after writing the plan.
+
+Teams can configure `PreToolUse` hooks to block specific tool calls. Installation does not add hooks, change permissions or edit user settings.
 
 Some setups offer to clear the conversation when a plan is accepted (the `showClearContextOnPlanAccept` setting). The new context may then hold the plan without the earlier discussion or the approval message. Proceed when the new context clearly shows that this plan version was accepted. If it shows only the plan text, treat it as a lead and confirm once before affected edits. The decisions behind the plan survive only if the plan states them, so write material decisions and conditions into the plan itself.
 

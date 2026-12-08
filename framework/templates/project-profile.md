@@ -61,7 +61,7 @@ Only mark **Verified** after executing the check in an approved environment and 
 
 ### Rule files by change type
 
-Which project rule files apply to which kind of change. Plans name the rows that apply; self-review checks them; the independent reviewer receives those files, applies every matching row even if the handoff missed one, and reports **Rules applied**. Fill from observed project documents only.
+Which project rule files apply to which kind of change. Plans name the matching rows, self-review checks them, and handoffs carry them; how a reviewer uses this table is defined in `.ai-workflow/framework/core/agent-orchestration.md` (independent reviewer). Fill from observed project documents only.
 
 | Change touches | Rule files that apply |
 |---|---|

@@ -87,7 +87,7 @@ COPY
 
 **Upgrading the review skill.** The former framework skill `code-review` is now `workflow-code-review` for every provider. The copy block stops only when the installed `code-review` folder is the old framework copy, recognized by its description. Preserve local customizations before retiring that copy. A team's own `code-review` skill is kept and the copy continues with a note. In Claude Code, any project skill named `code-review` replaces the bundled `/code-review` command.
 
-**Provider-specific extras.** For `claude`, the block also installs the restricted reviewer `.claude/agents/workflow-reviewer.md`. Codex and Gemini currently have no extras. The reviewer lets Claude run the independent review that high-risk work requires. To skip it, delete the installed file. High-risk work then ends with independent review **Not run** and the G4 gate pending. See [Tool Compatibility](tool-compatibility.md#independent-review-capability-by-provider).
+**Provider-specific extras.** For `claude`, the block also installs the restricted reviewer `.claude/agents/workflow-reviewer.md`. Codex and Gemini currently have no extras. The reviewer lets Claude run the independent review that high-risk work requires. To skip it, delete the installed file. High-risk work then ends with independent review **Not run** and the G4 gate pending. See [Tool Compatibility](tool-compatibility.md#independent-review-capability-by-provider). Claude Code teams can also set `"permissions": { "defaultMode": "plan" }` in `.claude/settings.json` so each session starts in plan mode; the copy block does not change settings ([plan approval](tool-compatibility.md#plan-approval)).
 
 ## First run: AI builds the project profile
 
