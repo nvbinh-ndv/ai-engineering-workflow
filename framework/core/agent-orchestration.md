@@ -75,7 +75,9 @@ T2 and T3 **may** run together. Once their outcomes are checked, **return to the
 
 ### Independent reviewer after integration
 
-A reviewer is a **separate read-only review pass**, ideally using a fresh subagent context running the `workflow-code-review` skill. Handoff: approved goal/criteria, actual integrated diff or exact review baseline, related code and tests, shared contracts, the scenario map and actual test evidence, and expected findings on correctness, risk, missing scenarios or insufficient assertions.
+A reviewer is a **separate read-only review pass**, ideally using a fresh subagent context running the `workflow-code-review` skill. Handoff: approved goal/criteria, actual integrated diff or exact review baseline, related code and tests, shared contracts, the scenario map and actual test evidence, the project rule files that apply (from *Rule files by change type* in the project profile), and expected findings on correctness, risk, missing scenarios or insufficient assertions. The reviewer applies every matching row of that table, even one the handoff missed, and returns a **Rules applied** list naming the files it actually read.
+
+- **Reviewer without a shell, or no single Git repository:** when the reviewer cannot run `git diff` (for example a read-only agent with only file tools), or the workspace holds several repositories or unversioned instruction files, the coordinator writes one diff per repository (and per unversioned file, against a backup taken before editing) to an accessible file and passes the paths.
 
 - Check runtime support, read-only permissions, and access; **skills do not spawn agents**. If safe delegation is unavailable, use a separately authorized review session where practical, or explicitly report the review gap.
 - Reviewers may inspect sources and run authorized non-mutating checks but cannot edit, stage, commit, or grant approval to publish or release.
@@ -93,7 +95,7 @@ A reviewer is a **separate read-only review pass**, ideally using a fresh subage
 
 1. Inspect Git status; preserve unrelated or staged work.
 2. Check tool capability, permissions, credentials, and actual access boundaries. Instructions do not enforce permissions.
-3. Supply approved requirements, the current shared contract, relevant project rules, and the task handoff. Do not assume a subagent inherits the main agent's active skill or complete conversation.
+3. Supply approved requirements, the current shared contract, the project rule files that apply (profile: *Rule files by change type*), and the task handoff. Do not assume a subagent inherits the main agent's active skill or complete conversation.
 4. Assign one owner per shared contract and file area. For parallel writers, verify independent workspaces or non-overlapping edits; avoid simultaneous Git operations that affect a shared checkout or index.
 5. State the permitted tools, testing environment, stop conditions, and exact evidence to return.
 

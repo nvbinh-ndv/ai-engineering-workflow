@@ -93,18 +93,18 @@ COPY
 
 Open a **fresh coding-agent session inside the application root**, then use this short prompt:
 
-> Initialize the AI Engineering Workflow for this repository. Inspect existing project documentation, source code, and build/test configuration. Check the selected coding provider's **current-session subagent capability** using safe, read-only inspection; report configured, available, and execution-verified separately. Do not spawn subagents or modify provider settings during this check without my separate approval. Create or refresh `.ai-workflow/project-profile.md` from verified repository facts. Do not modify application code or access external services. Report only material unknown policies that need my decision.
+> Initialize the AI Engineering Workflow for this repository. Inspect existing project documentation, source code, and build/test configuration. Check the selected coding provider's **current-session subagent capability** using safe, read-only inspection; report configured, available, and execution-verified separately. Do not spawn subagents or modify provider settings during this check without my separate approval. Present a short plan for `.ai-workflow/project-profile.md` and wait for my approval; then create or refresh it from verified repository facts. Do not modify application code or access external services. Report only material unknown policies that need my decision.
 
 The main agent should:
 
 1. Confirm that it can read its provider entry file and the shared workflow under `.ai-workflow/framework/core/`.
 2. Inspect the root `README.md`, relevant `CONTRIBUTING.md`, architecture documents, API contracts, local module instructions, build/test configuration, and safe Git state **selectively**.
-3. Populate `.ai-workflow/project-profile.md` with verified or explicitly labeled unverified facts and actual source paths. The developer is **not asked to fill template fields**.
+3. Present a short plan (sections to create or change, evidence sources, unknowns, existing decisions kept) and stop for approval. Then populate `.ai-workflow/project-profile.md` with verified or explicitly labeled unverified facts and actual source paths, including *Rule files by change type*. The developer is **not asked to fill template fields**.
 4. Preserve existing project decisions and changes; do not access secrets, start services, run migrations, or make external requests without appropriate authorization.
 5. Identify the **actual active provider** and follow [Runtime Capability Check](../framework/core/runtime-capability-check.md): inspect relevant accessible nonsecret config, the session's delegation tools, and restrictions. **Do not treat agent or skill files as proof of live delegation.** Report configuration, session availability, and an optional execution probe separately; don't automatically spawn or configure agents.
 6. Ask only for missing material decisions that block the requested work; report nonblocking unknowns as such.
 
-If the request is investigation-only or review-only, do not silently create or update files. The first-run command above explicitly authorizes the local profile document change, not application code changes.
+If the request is investigation-only or review-only, do not silently create or update files. Approval of the initialization plan authorizes only the local profile document change, not application code changes.
 
 ## Everyday usage: short prompts, ticket-first
 

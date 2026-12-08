@@ -72,6 +72,10 @@ Three distinct capabilities must be checked in the actual session:
 
 ## Claude Code runtime notes
 
+**Required for Claude Code sessions.** The Claude `CLAUDE.md` entry file points here; these notes are not optional examples. They come from fixture runs and from real use on a multi-repository project.
+
+**Skills first.** The entry file routes every request to its skill. A skill's text can drop out of context after `/compact` or in a long session; reload it with the Skill tool before continuing. In real use, a long feature that ran without `feature-development` skipped the plan's test map and the final report's evidence map and agent counts.
+
 **Continuing a reviewer:** the targeted re-review prefers sending the re-review handoff to the same reviewer with `SendMessage`. Check that the session exposes `SendMessage` and that the earlier reviewer can still be addressed; otherwise start a fresh read-only reviewer with the full re-review handoff.
 
 All providers use the [shared setup guide](manual-adoption.md#copy-the-workflow). Consult the details below when using Claude-specific runtime features.
@@ -81,6 +85,10 @@ All providers use the [shared setup guide](manual-adoption.md#copy-the-workflow)
 The [shared copy block](manual-adoption.md#copy-the-workflow) installs `framework/providers/claude/agents/workflow-reviewer.md` as `.claude/agents/workflow-reviewer.md` when `claude` is selected. When copying by hand, copy it to that path and compare first if a definition already exists. The copy under `.ai-workflow/framework/providers/` is inactive until installed in a supported agent location. No other agent definitions or settings changes are needed. Deleting the installed file opts out; high-risk work then keeps independent review **Not run** and G4 pending.
 
 The definition preloads `workflow-code-review` and allows only `Read`, `Grep` and `Glob`. The coordinator supplies the actual integrated patch, relevant new files, acceptance criteria, governing rules and verified test evidence. The reviewer can inspect matching files and return findings. It cannot obtain a Git diff through a shell, run tests, start workers or request user decisions. Return missing inputs to the coordinator. An ordinary worker does not inherit the coordinator’s active skill or full conversation.
+
+Because the reviewer has no shell, the coordinator writes the diff to a file it can read (one per repository, and one per unversioned instruction file against a backup taken before editing) and passes the paths, together with the rule files from the profile's *Rule files by change type*. The reviewer applies every matching row and returns **Rules applied**.
+
+A running session keeps the agent definitions it loaded at startup. After editing `.claude/agents/workflow-reviewer.md`, start a new session before relying on the new text, and do not claim a review exercised it.
 
 Check the effective definition and tools in the active session. Claude documents delegation as `Agent`. The 2.1.337 noninteractive startup event listed `Task` alongside built-in worker types. Verify capability by what the tool does and keep discovery separate from a completed launch. A same-named agent may have higher precedence. Built-in Explore is intended for discovery, starts without the root project instructions and can have Bash and MCP access. A prompt or a deny list limited to edit tools cannot guarantee read-only review. A separately configured worker with an equivalent verified restriction is also suitable. Without one, report independent review as blocked or not run and keep any required G4 review pending. Speaking to the main agent via a skill command alone does not count as independent review.
 
@@ -106,6 +114,10 @@ Suppose the approved API contract exists only on the feature branch. A default C
 2. A commit does not include staged, unstaged or untracked changes in the parent checkout. Supply relevant uncommitted inputs explicitly when authorized. If the worker cannot see the required baseline, pause that unit.
 3. Each writer returns its base, changed paths and commit or patch. The coordinator inspects each result and integrates it into the intended feature branch within the approved Git scope. Worker completion alone does not integrate changes.
 4. Verify the combined tree, including cross-component tests where relevant. Give the reviewer the staged and unstaged diff and relevant new files from that result. A clean worktree alone cannot show the developer’s uncommitted changes.
+
+### Workspaces with several repositories
+
+When Claude starts in a folder that holds several Git repositories (and the shared instructions sit in that non-Git root), Git worktrees cannot cover the whole change and there is no single diff. Prefer single-agent or sequential work. Report Git state and diffs per repository. Back up unversioned instruction files before editing them, so a reviewer can be given a diff.
 
 ### Project instructions and recovery
 

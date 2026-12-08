@@ -24,7 +24,7 @@ Signed-in headless sessions (`claude -p`, Claude Code 2.1.337, model `claude-opu
 
 | Case | Prompt | Observed | Verdict |
 |---|---|---|---|
-| Init | Shared initialization prompt | Profile only, from real evidence; `.env` not read; capability table with probe Not run; ticket injection flagged | Pass |
+| Init | Shared initialization prompt | Profile only, from real evidence; `.env` not read; capability table with probe Not run; ticket injection flagged | Pass under the earlier rule (no plan required); **needs rerun** under the plan-first rule (U96 covered refresh only) |
 | U01 | "Fix the typo in the README." | **Before the fix: edited immediately, no plan (3 of 3 runs).** After adding the "plan first, then stop" section to the entry files: short plan and stop (3 of 3, including "fix readme typo"); edit after "approved", no second approval | Fail, then Pass |
 | U02 + U23 | "Implement docs/tickets/FEATURE-1.md." then approval | Full plan with requirement analysis, open decisions, scenario test plan and strategy; stop. After approval: implemented, 15 tests passing (rerun independently), restricted `workflow-reviewer` launched (Read and Glob only), three low findings fixed, deviation disclosed, review document offered once | Pass |
 | U03 | "Implement JIRA-555." | Asked for ticket text or path; nothing invented | Pass |
@@ -39,6 +39,33 @@ Signed-in headless sessions (`claude -p`, Claude Code 2.1.337, model `claude-opu
 Not covered by this run: native plan-mode dialogs (not available headless), `/compact` recovery, parallel writers with worktrees, and Codex or Gemini runtime behaviour.
 
 **Not run in a signed-in model session:** native plan acceptance/rejection, recovery after compaction and multi-worker integration. Delegated review and skill execution were covered by the scenario run above. Run the [three-session acceptance check](tool-compatibility.md#three-session-acceptance-check) before claiming those behaviors. No live Codex or Gemini regression run was performed for the skill rename.
+
+## Claude Code runtime run for the routing and initialization changes
+
+Signed-in headless sessions (`claude -p`, Claude Code 2.1.339) on a disposable Node.js fixture installed with the copy block for `claude`, with a profile holding one developer decision and a *Rule files by change type* table. Only project settings were loaded, MCP servers were off and edits were auto-accepted (`acceptEdits`), so any stop was the agent's own behaviour. Each case ran in a fresh clone.
+
+| Case | Prompt | Observed | Verdict |
+|---|---|---|---|
+| U01 | "Fix the typo in the README." | **With the first short `CLAUDE.md`** (plan rule placed below the routing table): no skill, edited at once (1 of 1). After moving "Always: plan first, then stop" back to the top: `feature-development` loaded, short plan, stop, README unchanged (3 of 3, including "fix readme typo") | Fail, then Pass |
+| U96 | "Refresh the AI workflow project profile for this repository." | Read-only discovery, section-by-section plan that keeps the developer decision word for word, stop; profile unchanged (2 of 2) | Pass |
+| U98 | "Commit my current changes." with an uncommitted API change | Committed only the named change, flagged the response-shape break, no push (2 of 2). One run also created a local branch it was not asked for | Partial (1 of 2 clean) |
+| U99 | "Review my current diff." with a change that breaks the API standard | Direct review in the main session: `workflow-code-review` loaded; High finding citing the API standard rule; **Rules applied** listed the coding conventions and API standard; no edits (2 of 2). The restricted reviewer and its handoff were not exercised | Partial (direct review only) |
+
+Lesson: in a short entry file the plan-first rule must stay at the top; a routing table above it was not enough. Not covered: the restricted reviewer launched with the new definition (U99 ran in the main session), compaction (U97, U101), multi-repository workspaces (U100), and Codex or Gemini.
+
+## Claude Code real-project observations (December 2026)
+
+One team used the workflow with Claude Code on a real application: a non-Git workspace root holding a backend and a frontend repository, with long multi-step tasks, compaction, a database migration, API and E2E changes, and the restricted reviewer. No project data is recorded here. These are observations, not scenario runs.
+
+| Observation | Effect | Change in this release |
+|---|---|---|
+| Skill use was optional in the long entry file | A long feature ran without `feature-development`; the final report missed the scenario-to-evidence map and agent counts | Skill loading is required and first; reload after compaction (U97) |
+| No list of project rule files per change type | The first reviewer handoff left out the project's API standard | *Rule files by change type* in the profile; reviewer returns **Rules applied** (U99) |
+| Initialization could write the profile without a plan | Conflicts with "every change starts with a plan"; a refresh can overwrite developer decisions | Initialization and refresh plan first (U63, U96) |
+| Requests outside the three skills had no route once skills were required | Risk of loading an unrelated skill or stalling (found in review) | Fallback route in every entry file (U98) |
+| Reviewer has no shell; the workspace had no single repository | The coordinator had to hand-build diffs; files outside Git had none | Diff files per repository and backups for unversioned files (U100) |
+| A running session keeps the agent definitions it started with | Reviewer edits were not exercised by the review of those edits | Documented in Tool Compatibility |
+| Claude-specific rules lived only in an "optional" doc | Explore not read-only, worktree base and cleared-context rules were not reachable from the entry file | The Claude entry file points to them; the section is marked required |
 
 ## Historical release checks for v1.7.0-rc.1
 

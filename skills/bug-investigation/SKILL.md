@@ -52,7 +52,7 @@ See [`references/reproduction-evidence-example.md`](references/reproduction-evid
 ## 4. Establish cause and make an authorized correction
 
 - Report root cause as **confirmed**, **supported but unverified**, or **unknown**, stating the evidence level.
-- For an authorized fix, change the smallest maintainable scope and preserve unrelated behavior. Add a focused retained regression test when appropriate; if only temporary/manual verification is possible, disclose the gap and reason. Do not force a testing framework or modify files for investigation-only.
+- For an authorized fix, change the smallest maintainable scope and preserve unrelated behavior. Check the fix against the matching rows of *Rule files by change type* in the project profile, and pass the same files to any reviewer. Add a focused retained regression test when appropriate; if only temporary/manual verification is possible, disclose the gap and reason. Do not force a testing framework or modify files for investigation-only.
 - Do not silently alter public contracts, database meaning, error semantics, or security behavior. Request any material decision before the affected change.
 - If a delegated investigation or fix reports back, the coordinator reports actual agent identity, responsibility, handoff state and verified evidence, owns integration and announces who will correct each material finding. A read-only investigator/reviewer does not edit; a subagent cannot declare the overall defect resolved.
 
