@@ -1,6 +1,6 @@
 ---
 name: workflow-code-review
-description: Independently inspect an existing diff, commit, branch, or pull request for actionable defects, regressions, and risk with supporting evidence. Read-only by default; not for implementation or standalone bug diagnosis.
+description: Independently inspect an existing diff, commit, branch, or pull request for actionable defects, regressions, and risk with supporting evidence. Applies the project's AI Engineering Workflow evidence and reporting rules. Read-only by default; not for implementation or standalone bug diagnosis.
 ---
 
 # Code Review
@@ -63,7 +63,18 @@ Use [`references/actionable-finding-example.md`](references/actionable-finding-e
 - Severity measures **impact**, not proof; report confidence separately. Distinguish confirmed delivery blockers from suggestions.
 - State the **review verdict** as **Ready / Conditionally ready / Blocked / Unable to assess**. This is a review opinion, **not** authorization to open, merge, release, or waive required checks. Follow project policy for delivery.
 
-## 5. Report to the correct owner
+## 5. Re-review mode (after corrections)
+
+Use when the handoff says it is a re-review: it contains earlier findings with IDs, their disposition, and the diff since the last reviewed baseline.
+
+- Review **only** that diff and what it affects; do not repeat the full first review.
+- For each earlier finding, return **Resolved / Partly resolved / Not resolved** with evidence (file:line, the assertion or check that shows it). A passing test is evidence only if its assertions cover the finding's trigger.
+- Check the new diff for new problems, including regressions caused by the fixes and other changes made after the first review. Give new findings new IDs.
+- If the handoff lacks the earlier findings, the diff or the baseline, ask the coordinator instead of guessing.
+- Do not re-review findings marked **Deferred**; list them as deferred.
+- End with the verdict for the re-reviewed scope (Ready / Conditionally ready / Blocked / Unable to assess).
+
+## 6. Report to the correct owner
 
 Before a direct review report, the main agent automatically applies the completion self-audit in `.ai-workflow/framework/core/quality-gates.md` and relevant communication-standard fields. A delegated reviewer checks only its own handoff against scope, baseline, actual evidence, findings and limitations; the coordinator owns integrated delivery. Do not turn a read-only audit into implementation or imply tests ran. Report missing implementation approval if discovered; a later implementation request requires a presented plan and explicit approval.
 

@@ -1,6 +1,13 @@
 ## Unreleased
 
+- Targeted re-review is now required: after an independent review, any later change to code, tests, migrations, configuration, build files or contracts (corrections and other changes) goes back to a read-only reviewer, which reports Resolved / Partly resolved / Not resolved per finding. At most 2 rounds, then escalate to the developer. Comments/docs/formatting-only changes skip it. Replaces the earlier "re-review when material" judgment. See `agent-orchestration.md`, `quality-gates.md`, `workflow.mmd` and the `workflow-code-review` re-review mode.
+- Plans and review documents: a long plan (substantial work, or longer than about one screen) goes in a private provider document artifact (Claude: Claude Doc) when available and authorized by the project profile; short plans stay in the terminal. The optional review document is now written for the reviewing developer, with a reader-oriented structure, and is an artifact for substantial work. See `communication-standard.md` (engineering execution plan, §8) and [Tool Compatibility](tool-compatibility.md#claude-artifacts-for-long-plans-and-review-documents).
 - Rename the shared review skill from `code-review` to `workflow-code-review` to preserve Claude’s bundled command. Use the [shared setup and migration guide](manual-adoption.md#copy-the-workflow) for Codex, Claude and Gemini. Optional reviewer details and Claude runtime checks are in [Tool Compatibility](tool-compatibility.md#claude-code-runtime-notes).
+- The shared copy block now installs provider-specific extras. For `claude` this is the restricted reviewer `.claude/agents/workflow-reviewer.md`, so high-risk work can pass its required independent review. Codex and Gemini have no extras. A new per-provider table shows what provides a restricted reviewer.
+- The copy block stops only on the old framework copy of `code-review`. A team's own `code-review` skill is kept, with a note.
+- All provider entry files now say to use `workflow-code-review` for review requests, not a tool's built-in review command, unless the user invokes the built-in by name.
+- Claude plan approval: guidance for a plan accepted with a cleared conversation.
+- All provider entry files start with a short "plan first, then stop" rule. A Claude runtime run showed tiny edits skipping the approval stop without it (3 of 3) and stopping with it (3 of 3).
 
 > Release packaging note: manual adoption uses three steps: copy `framework/` and `docs/` into `.ai-workflow/`, copy all skills into the selected provider directory, and add one provider entry file at the project root. The AI generates `.ai-workflow/project-profile.md` on first run.
 
